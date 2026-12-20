@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>읽걷쓰AI 특수학교 수업 2차시</title>
+<meta name="claude:search" content="특수학교 중·고등부 학생이 AI 친구가 잘하는 일과 사람이 맡을 일을 배우는 2차시 수업 안내 페이지. 성취기준 분석, 수업 흐름, 슬라이드 10장과 발표 모드, 태블릿PC에서 누르며 하는 학생 활동, 수준별 활동지, 평가 기준이 한 페이지에 있다. 교사용 수업 도구이며 AI 리터러시 수업 계획서와 비슷하다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* layout idea: one scrolling lesson page, sticky section nav, human=orange, AI=blue, structure=teal */
+:root{--bg:#F4F8F8;--card:#FFFFFF;--ink:#1F2A30;--mute:#5B6B73;--line:#D5DEE2;--teal:#0B7F7F;--teal-soft:#E2F1F1;--human:#B84423;--human-soft:#FCEDE8;--ai:#2F5A9E;--ai-soft:#E9F0FA;--amber:#F2B134;--dark:#12343B;--f-d:'Jua','Noto Sans KR',sans-serif;--f-b:'Noto Sans KR',system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0F1A1D;--card:#17262B;--ink:#E7EFF1;--mute:#9FB1B8;--line:#2C4048;--teal:#4FC1C1;--teal-soft:#183A3C;--human:#FF9A7B;--human-soft:#3A2420;--ai:#8FB4F0;--ai-soft:#1D2D45;--dark:#0A1517}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0F1A1D;--card:#17262B;--ink:#E7EFF1;--mute:#9FB1B8;--line:#2C4048;--teal:#4FC1C1;--teal-soft:#183A3C;--human:#FF9A7B;--human-soft:#3A2420;--ai:#8FB4F0;--ai-soft:#1D2D45;--dark:#0A1517}
+html{word-break:keep-all;line-break:strict;overflow-wrap:break-word}
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--bg);color:var(--ink);font:400 17px/1.8 var(--f-b);-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:var(--f-d);font-weight:400;text-wrap:balance;margin:0}
+
+p,li,small,summary,td,th,.lead,.card,.bn,.pnote{text-wrap:pretty}
+.card b,.card h3,summary b,th{text-wrap:balance}
+.card h3{margin:0 0 6px}
+li{margin:.4em 0;line-height:1.75}
+ul,ol{padding-left:1.3em}
+td,th{overflow-wrap:break-word;hyphens:manual}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header.top{background:var(--dark);color:#fff;padding:28px 16px 32px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+header .wrap{padding:0}
+.crumb{font-size:14px;color:#CFE0E4;margin:0 0 10px}
+header h1{font-size:clamp(28px,5vw,44px);line-height:1.25;color:#fff}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tag{font-size:14px;padding:3px 12px;border-radius:99px;background:rgba(255,255,255,.14);color:#fff}
+.tag b{color:var(--amber);font-weight:700;margin-right:6px}
+.notice{margin-top:16px;font-size:14px;color:#CFE0E4;border-left:3px solid var(--amber);padding-left:12px}
+nav.tabs{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:4px;overflow-x:auto;padding:8px 16px}
+nav.tabs button{flex:none;font:500 15px var(--f-b);padding:8px 14px;border:0;border-radius:10px;background:transparent;color:var(--mute);cursor:pointer;min-height:44px}
+.panel{display:none}.panel.on{display:block}
+nav.tabs button[aria-current="true"]{background:var(--teal-soft);color:var(--teal);font-weight:700}
+nav.tabs button:focus-visible,.btn:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+section.sec{padding:40px 0 8px;scroll-margin-top:64px}
+section.sec>.wrap>h2{font-size:30px;margin-bottom:6px;color:var(--teal)}
+.lead{color:var(--mute);margin:0 0 20px;max-width:68ch}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 26px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr))}.nw{white-space:nowrap}
+.pill{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:99px}
+.p-h{background:var(--human-soft);color:var(--human)}.p-a{background:var(--ai-soft);color:var(--ai)}.p-t{background:var(--teal-soft);color:var(--teal)}
+details.std{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:10px}
+details.std summary{cursor:pointer;padding:16px 20px;list-style:none;display:flex;gap:12px;align-items:flex-start;min-height:48px}
+details.std summary::-webkit-details-marker{display:none}
+details.std summary::after{content:"+";margin-left:auto;font-size:22px;color:var(--teal)}
+details.std[open] summary::after{content:"−"}
+details.std .code{font-weight:700;color:var(--teal);white-space:nowrap}
+details.std .body{padding:0 20px 18px;border-top:1px dashed var(--line)}
+details.std ul{margin:10px 0 0;padding-left:20px}
+</style>
+<header class="top">
+ <div class="wrap">
+  <p class="crumb">특수학교 중·고등부 · 2차시 · 차시당 40~45분 · 인간과 AI의 관계 &gt; 권리와 책임</p>
+  <h1>AI 친구가 잘하는 일, 내가 맡을 일 정하기</h1>
+  <div class="tags">
+   <span class="tag"><b>주제</b>학교·가정 일상생활 하루 미션</span>
+   <span class="tag"><b>연계 축</b>사람 → AI → 사람</span>
+   <span class="tag"><b>성취기준</b>[6읽걷쓰AI-05] [06] [12]</span>
+  </div>
+  <p class="notice">이 페이지의 장소, AI 답, 장면 카드는 수업을 위해 만든 가상 자료입니다. 초등 5~6학년 성취기준의 학습 내용과 수행 행동을 지키고, 표현 방식과 소재를 특수학교 중·고등부 학생에게 맞게 바꿨습니다.</p>
+ </div>
+</header>
+
+<nav class="tabs" aria-label="수업 구성">
+ <div class="wrap" id="tabbar">
+  <button data-t="s-std">성취기준</button><button data-t="s-ana">분석</button><button data-t="s-rec">교육과정 재구성</button><button data-t="s-proc">구성 절차</button><button data-t="s-flow">2차시 흐름</button><button data-t="s-mat">교육자료</button><button data-t="s-ppt">수업 PPT</button><button data-t="s-act">학생 활동</button><button data-t="s-game">학습 게임</button><button data-t="s-ws">활동지</button><button data-t="s-eval">평가</button>
+ </div>
+</nav>
+
+<main>
+<section class="sec panel" id="s-std"><div class="wrap">
+ <h2>성취기준</h2>
+ <p class="lead">성취기준을 눌러 해설에서 정한 지도 범위를 확인하세요.</p>
+ <details class="std"><summary><span class="code">[6읽걷쓰AI-06]</span><span><span class="pill p-t">인간과 AI의 관계</span><br>사람이 생각을 시작하고 최종 판단하는 협업의 흐름을 이해하고, 협업에서 자신이 맡을 역할을 정한다.</span></summary>
+  <div class="body"><ul><li>과제의 흐름과 단계별 역할(사람, AI)을 구분하는 수준입니다.</li><li>역할을 정하는 기준은 두 가지입니다. 내가 직접 해야 쉽게 배우는 일인가, 결과가 맞는지 누가 확인하는가.</li><li>AI를 쓰지 않기로 하는 선택도 타당한 역할 분담으로 인정합니다.</li></ul></div></details>
+ <details class="std"><summary><span class="code">[6읽걷쓰AI-05]</span><span><span class="pill p-t">인간과 AI의 관계</span><br>생활 속 사례에서 AI가 잘하는 일과 어려워하는 일을 사람과 비교하여 설명한다.</span></summary>
+  <div class="body"><ul><li>번역, 추천, 그림 만들기, 길 찾기 같은 생활 사례를 다룹니다.</li><li>사람의 몸과 감각, 판단과 비교해 설명합니다.</li><li>AI가 어떻게 작동하는지 기술적으로 설명하는 일은 다루지 않습니다.</li></ul></div></details>
+ <details class="std"><summary><span class="code">[6읽걷쓰AI-12]</span><span><span class="pill p-t">권리와 책임</span><br>학습과 생활 속 과제에서 AI의 도움을 받을 수 있는 일과 자신의 판단이나 사람 사이의 공감이 필요한 일을 구분하고, 그 까닭을 설명한다.</span></summary>
+  <div class="body"><ul><li>AI는 정보 찾기, 내용 정리, 아이디어 얻기를 도울 수 있습니다.</li><li>가치를 따져 정하는 일과 감정, 관계를 헤아리는 일은 AI 혼자 정할 수 없습니다.</li><li>친구와의 갈등, 속상한 마음처럼 사람과 이야기해야 하는 상황을 구분합니다.</li></ul></div></details>
+</div></section>
+
+<section class="sec panel" id="s-ana"><div class="wrap">
+ <h2>성취기준 분석</h2>
+ <p class="lead">문장에서 학습 내용과 수행 행동을 뽑아 2차시에 나눠 배치했습니다.</p>
+ <div class="grid">
+  <div class="card"><span class="pill p-t">[06] 1차시 후반 · 2차시 전반</span><p><b>학습 내용</b> 사람이 먼저 생각하고 AI가 돕고 사람이 확인해 정하는 흐름, 내가 맡을 역할<br><b>수행 행동</b> 이해한다, 정한다</p></div>
+  <div class="card"><span class="pill p-t">[05] 1차시 전반</span><p><b>학습 내용</b> AI가 잘하는 일과 어려워하는 일<br><b>수행 행동</b> 사람과 비교하여 설명한다</p></div>
+  <div class="card"><span class="pill p-t">[12] 2차시 후반</span><p><b>학습 내용</b> AI 도움을 받을 일, 내 판단이나 사람 마음이 필요한 일<br><b>수행 행동</b> 구분하고 까닭을 설명한다</p></div>
+ </div>
+</div></section>
+
+<section class="sec panel" id="s-rec"><div class="wrap">
+ <h2>교육과정 재구성</h2>
+ <p class="lead">초등 5~6학년 성취기준을 특수학교 중·고등부 학생에게 맞게 재구성한 방법입니다. 학습 내용과 수행 행동은 지키고, 선택·배치·표현·소재·수준을 바꿨습니다.</p>
+ <style>.rc{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));margin-bottom:18px}.rc .card b.no{display:inline-block;font:400 22px var(--f-d);color:var(--teal);margin-right:6px}.rc ul{margin:6px 0 0;padding-left:20px}.kp{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-top:18px}.kp .card h3{font-size:20px;margin-bottom:6px}.map{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}.map div{border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--card)}.map small{display:block;color:var(--mute)}</style>
+ <div class="rc">
+  <div class="card"><b class="no">1</b><b>선택</b><ul><li>초등 24개 내용 요소 중 [06]을 중심에 둠</li><li>하루 미션에서 함께 다루기 좋은 [05], [12]를 연계</li><li>[14]와 [21]은 해설에 내용이 없어 제외</li></ul></div>
+  <div class="card"><b class="no">2</b><b>배치</b><ul><li>[05] 1차시 전반(미션 1)</li><li>[06] 1차시 후반~2차시 전반(미션 2, 3)</li><li>[12] 2차시 후반(미션 4)</li><li>세 성취기준이 한 활동에서 겹치지 않게 나눔</li></ul></div>
+  <div class="card"><b class="no">3</b><b>표현 변환</b><ul><li>까닭 쓰기를 고르기, 말하기, 쓰기 중 선택으로 바꿈</li><li>6단계 역할 계획표를 3단계 카드(생각, 도움, 결정)로 줄임</li><li>끌어놓기, 누르기, 읽어 주기로 참여 방법 확대</li></ul></div>
+  <div class="card"><b class="no">4</b><b>소재 변경</b><ul><li>등굣길 안내문 대신 학교·가정 하루 미션</li><li>AI는 미리 준비한 응답으로 운영(AI 로봇 친구)</li><li>가상 인물과 가상 장소만 사용, 개인정보 입력 없음</li></ul></div>
+  <div class="card"><b class="no">5</b><b>수준 분화</b><ul><li>모든 학생이 같은 미션과 같은 장면 카드를 사용</li><li>응답 방식만 그림형, 문장형, 쓰기형으로 나눔</li><li>학생 화면에는 점수나 등급 대신 유형 이름만 표시</li></ul></div>
+ </div>
+ <h3 style="font-size:22px;margin-bottom:8px;color:var(--teal)">성취기준별 미션 배치</h3>
+ <div class="map">
+  <div><b>미션 1. AI 친구의 솜씨</b><small>[05] 잘하는 일과 어려운 일을 사람과 비교</small></div>
+  <div><b>미션 2. 순서를 지켜라</b><small>[06] 사람 → AI → 사람 흐름 이해</small></div>
+  <div><b>미션 3. 내가 맡을 일은?</b><small>[06] 단계별 내 역할 정하기</small></div>
+  <div><b>미션 4. 도움 받을까, 내가 정할까?</b><small>[12] 도움 받을 일과 내가 정할 일 구분</small></div>
+ </div>
+ <h3 style="font-size:22px;margin:22px 0 8px;color:var(--teal)">초등 원안과 재구성 비교</h3>
+ <div class="tw"><table>
+  <thead><tr><th>항목</th><th>초등 원안</th><th>특수학교 재구성</th></tr></thead>
+  <tbody>
+   <tr><td>성취기준</td><td>[06] 한 개</td><td>[06] + [05] + [12]</td></tr>
+   <tr><td>소재</td><td>등굣길 안내문</td><td>학교·가정 하루 미션</td></tr>
+   <tr><td>활동 단계</td><td>6단계 역할표</td><td>3단계 카드(생각, 도움, 결정)</td></tr>
+   <tr><td>까닭 표현</td><td>글로 쓰기</td><td>고르기, 말하기, 쓰기 선택</td></tr>
+   <tr><td>AI 운영</td><td>교사 시연</td><td>미리 준비한 응답(AI 로봇 친구)</td></tr>
+   <tr><td>학생 수준</td><td>한 가지 활동지</td><td>공통 1종 + 그림형, 문장형, 쓰기형 3종</td></tr>
+   <tr><td>평가</td><td>역할 계획과 까닭</td><td>도움 정도 3단계 기록</td></tr>
+  </tbody></table></div>
+ <div class="kp">
+  <div class="card"><h3>유지한 것</h3><p>학습 내용과 수행 행동, 사람이 먼저 생각하고 AI가 돕고 사람이 확인해 정하는 흐름, AI를 쓰지 않는 선택도 인정하는 원칙</p></div>
+  <div class="card"><h3>바꾼 것</h3><p>소재, 단계 수, 응답 방식, 자료 형태(웹 앱, 수준별 활동지), 평가 기록 방식</p></div>
+  <div class="card"><h3>다루지 않는 것</h3><p>AI 작동 원리, 약 복용과 응급 상황 같은 건강·안전 판단 장면, 질문을 바꿔 응답 비교하기([13])</p></div>
+ </div>
+</div></section>
+
+<section class="sec panel" id="s-proc"><div class="wrap">
+ <h2>구성 절차</h2>
+ <p class="lead">성취기준에서 수업 활동을 만드는 5단계입니다.</p>
+ <ol class="grid" style="list-style:none;padding:0;margin:0;counter-reset:n">
+  <li class="card"><b>1. 위치 확인</b><br>인간과 AI의 관계, 권리와 책임 범주의 내용 요소 5, 6, 12</li>
+  <li class="card"><b>2. 성취기준 분해</b><br>학습 내용 5개와 수행 행동 4개를 추출</li>
+  <li class="card"><b>3. 범위 확정</b><br>생활 사례와 단계별 역할 구분까지. AI 작동 원리 제외</li>
+  <li class="card"><b>4. 활동 구성</b><br>1차시 AI 능력과 흐름, 2차시 역할과 일의 종류. 쓰기는 고르기와 말하기로 대체</li>
+  <li class="card"><b>5. 증거와 자료 결정</b><br>활동 기록, 하루 약속 카드, 활동지, 교사 관찰. 자료는 PPT, 활동지 4종, 학생 활동</li>
+ </ol>
+</div></section>
+
+<section class="sec panel" id="s-flow"><div class="wrap">
+ <h2>2차시 흐름</h2>
+ <p class="lead">각 차시는 40분입니다. 유형은 사람이 생각하는 활동과 AI 친구의 도움을 받는 활동으로 구분했습니다. 모든 미션은 함께 보기(선생님 설명) → 학습 게임(태블릿PC로 혼자 하기) → 활동지(까닭 말하거나 쓰기) → 함께 확인(정답과 까닭) 순서로 진행합니다. PPT 오른쪽 위 표시로 지금 할 일을 알 수 있습니다.</p>
+ <style>.tw{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--card)}table{border-collapse:collapse;width:100%;min-width:560px}th,td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--line);font-size:15px;vertical-align:top}th{background:var(--teal-soft);color:var(--teal);font-weight:700}tr:last-child td{border-bottom:0}td.n{white-space:nowrap;font-variant-numeric:tabular-nums}</style>
+ <div class="tw"><table>
+  <thead><tr><th>차시</th><th>시간</th><th>활동</th><th>유형</th></tr></thead>
+  <tbody>
+   <tr><td>1차시</td><td class="n">5분</td><td>도입: 생활 속 AI 경험 나누기</td><td><span class="pill p-t">말하기</span></td></tr>
+   <tr><td></td><td class="n">10분</td><td>미션 1. AI 친구의 솜씨: 잘하는 일과 어려운 일 나누기 [05]</td><td><span class="pill p-a">AI와 함께</span></td></tr>
+   <tr><td></td><td class="n">15분</td><td>미션 2. 순서를 지켜라: 사람이 정하고 AI가 돕고 사람이 확인 [06]</td><td><span class="pill p-h">사람</span> <span class="pill p-a">AI</span> <span class="pill p-h">사람</span></td></tr>
+   <tr><td></td><td class="n">10분</td><td>정리: 손동작 생각-도움-결정, 자기 점검, 약속 카드 1칸</td><td><span class="pill p-t">말하기</span></td></tr>
+   <tr><td>2차시</td><td class="n">5분</td><td>도입: 손동작으로 순서 복습</td><td><span class="pill p-t">말하기</span></td></tr>
+   <tr><td></td><td class="n">12분</td><td>미션 3. 내가 맡을 일은?: 소풍 포스터 3단계 역할 정하기 [06]</td><td><span class="pill p-h">사람</span></td></tr>
+   <tr><td></td><td class="n">13분</td><td>미션 4. 도움 받을까, 내가 정할까?: 일의 종류 구분 [12]</td><td><span class="pill p-h">사람</span></td></tr>
+   <tr><td></td><td class="n">10분</td><td>정리: 나의 하루 약속 카드 완성, 자기 점검</td><td><span class="pill p-t">말하기</span></td></tr>
+  </tbody></table></div>
+</div></section>
+
+<section class="sec panel" id="s-mat"><div class="wrap">
+ <h2>필요한 교육자료</h2>
+ <div class="grid">
+  <div class="card"><b>수업 PPT 59장</b><br>1차시 33장, 2차시 26장. 교사 안내 포함, 발표 모드로 사용</div>
+  <div class="card"><b>학습 게임 우리 생활 놀이터</b><br>태블릿PC로 하는 도트 마을 게임. 학습 게임 탭에서 열기</div>
+  <div class="card"><b>활동지 4종</b><br>공통 1종, 그림형·문장형·쓰기형 각 1종</div>
+  <div class="card"><b>학생 활동 탭</b><br>태블릿PC에서 누르며 하는 미션 4개와 약속 카드</div>
+  <div class="card"><b>가상 자료 3종</b><br>AI 길 안내 답, 소풍 포스터 과제, 장면 카드</div>
+ </div>
+</div></section>
+
+<section class="sec panel" id="s-ppt"><div class="wrap">
+ <h2>수업 PPT</h2>
+ <p class="lead">수업 순서대로 59장입니다. 장면마다 그림을 넣었고, 카드는 한 장씩 크게 보여 줍니다. 슬라이드 아래에 교사 안내(발문, 시간, 유의점)가 있습니다. 화살표 키나 화면을 눌러 넘기고, 발표 모드에서 Esc로 나옵니다.</p>
+ <div class="dlbox"><button type="button" class="gl" id="dlp" data-u="ws-ai-ppt.pptx" data-f="읽걷쓰AI_수업_PPT.pptx">PPT 내려받기 (.pptx)</button> <button type="button" class="gl gl2" id="dlf" data-u="ws-ai-ppt.pdf" data-f="읽걷쓰AI_수업_PPT.pdf">PDF 내려받기</button></div>
+ <p class="dlnote" id="dlmsg" role="status"></p>
+ <style>.dlbox{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 4px}.gl{border:0;cursor:pointer}.gl2{background:transparent!important;color:var(--teal)!important;border:2px solid var(--teal)!important}[data-theme="dark"] .gl2{color:var(--amber)!important;border-color:var(--amber)!important}.dlnote{font-size:14px;color:var(--mute);margin:4px 0 14px}</style>
+ <style>
+ .pv{position:relative}
+ .pv.present{position:fixed;inset:0;z-index:100;background:var(--dark);display:flex;flex-direction:column;justify-content:center;padding:0}
+ .stage{container-type:inline-size;aspect-ratio:16/9;width:100%;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;position:relative}
+ .present .stage{border-radius:0;border:0;max-height:calc(100% - 64px);width:min(100%,calc((100vh - 64px)*16/9));margin:0 auto}
+ .sl{position:absolute;inset:0;padding:5cqw 6cqw;display:flex;flex-direction:column;gap:2.4cqw;justify-content:center}
+ .sl h3{font-size:5.2cqw;line-height:1.25;color:var(--teal)}
+ .sl.dk{background:var(--dark);color:#fff}.sl.dk h3{color:var(--amber)}
+ .sl .row{display:flex;gap:2cqw}.sl .row>*{flex:1}
+ .sc{border-radius:1.6cqw;padding:1.8cqw 2cqw;font-size:2.8cqw;line-height:1.35;text-align:center;border:.3cqw solid var(--line)}
+ .sc.h{background:var(--human-soft);color:var(--human);border-color:var(--human)}.sc.a{background:var(--ai-soft);color:var(--ai);border-color:var(--ai)}.sc.g{background:var(--bg)}
+ .sc small{display:block;font-size:2.1cqw;opacity:.85}
+ .sl p{font-size:3cqw;margin:0}
+ .sl{padding:3.6cqw 5cqw;gap:2cqw}.sl h3{font-size:4.6cqw}
+ .sc{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5cqw;line-height:1.3}
+ .sc b{font-size:3cqw;line-height:1.3}.sc small{line-height:1.35}
+ .sc .ic{display:block;height:10.5cqw;aspect-ratio:1;background:#fff;border-radius:1.6cqw;padding:.5cqw;flex:none;margin-bottom:.4cqw}
+ .sc.sm .ic{height:7.2cqw}.sc.sm b{font-size:2.6cqw}.sc.sm small{font-size:2cqw}
+ .ic svg{display:block;width:100%;height:100%}
+ .sl .row>.arr{flex:none;align-self:center;font-size:4cqw;color:var(--mute)}
+ .split{display:flex;gap:4cqw;align-items:center}
+ .split .bigic{flex:0 0 22cqw;height:22cqw;background:#fff;border-radius:2.4cqw;padding:1.2cqw}
+ .split .bigic svg{display:block;width:100%;height:100%}
+ .split .bigtx{flex:1;display:flex;flex-direction:column;gap:1.4cqw}
+ .split .bigtx b{font-size:5cqw;line-height:1.25;color:var(--teal)}
+ .split .bigtx small{font-size:3cqw;color:var(--mute)}
+ .sl.dk .split .bigtx small{color:#CFE0E4}.sl.dk .split .bigtx b{color:var(--amber)}
+ .slots .slot{flex:1;border:.4cqw dashed var(--mute);border-radius:1.6cqw;text-align:center;font-size:4cqw;padding:.6cqw;color:var(--mute)}
+ .row.ch{margin-top:.4cqw}
+ .bdg{position:absolute;top:2.2cqw;right:3cqw;display:flex;align-items:center;gap:1cqw;color:#fff;border-radius:99px;padding:.6cqw 2cqw .6cqw .6cqw;font-size:2.4cqw;font-weight:700;z-index:2}.bdg svg{width:4.4cqw;height:4.4cqw;background:#fff;border-radius:50%;padding:.5cqw}.bdg.bg{background:#2F6BB5}.bdg.bw{background:#C8501E}.bdg.bc{background:#0B7F7F}
+
+ .sl.cv{align-items:center;text-align:center;gap:2.2cqw}
+ .cvtag{background:rgba(242,177,52,.18);color:#F2B134;border-radius:99px;padding:.6cqw 2.2cqw;font-size:2.3cqw}
+ .cvt{font-size:6.2cqw!important;line-height:1.25;color:#F2B134!important}
+ .cvrow{display:flex;align-items:center;gap:2.4cqw;margin-top:.6cqw}
+ .cvi{display:flex;flex-direction:column;align-items:center;gap:.8cqw}.cvi svg{width:12.5cqw;height:12.5cqw;background:#fff;border-radius:2cqw;padding:.8cqw;display:block}.cvi b{font-size:2.4cqw;color:#fff}
+ .cvi.ai svg{width:14.5cqw;height:14.5cqw;box-shadow:0 0 0 .5cqw #F2B134}
+ .cva{font-size:4.4cqw;color:#F2B134}
+ .cvps{display:flex;gap:2cqw;margin-top:.6cqw}.cvps span{background:rgba(255,255,255,.14);color:#fff;border-radius:1.4cqw;padding:1cqw 2.2cqw;font-size:2.4cqw}
+
+ .sc.xs{padding:1cqw 1.4cqw}.sc.xs .ic{height:5.6cqw}.sc.xs b{font-size:2.4cqw}.sc.xs small{font-size:1.9cqw}
+ .sl.tight{gap:1.3cqw;padding:2.6cqw 5cqw}.sl.tight h3{font-size:4cqw}.sl.tight .bn{padding:1cqw 2cqw;font-size:2.5cqw}
+
+ .sl,.sc,.bn,.sl h3{word-break:keep-all;overflow-wrap:break-word}.sl.dk .sc.g{color:#12343B}
+ .bn{background:var(--dark);color:#fff;border-radius:1.4cqw;padding:1.6cqw 2.4cqw;font-size:2.8cqw;text-align:center}.sl.dk .bn{background:rgba(255,255,255,.14)}
+ .pnote{margin-top:12px;background:var(--teal-soft);border-radius:12px;padding:12px 16px;font-size:15px}.present .pnote{display:none}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+ .pctl{display:flex;gap:10px;align-items:center;justify-content:center;margin-top:10px;flex-wrap:wrap}.present .pctl{margin:0;height:64px}
+ .btn{font:500 15px var(--f-b);padding:10px 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;min-height:44px}
+ .btn.pri{background:var(--teal);color:#fff;border-color:var(--teal)}[data-theme="dark"] .btn.pri{color:#0F1A1D}
+ .pctl .cnt{min-width:64px;text-align:center;font-variant-numeric:tabular-nums;color:var(--mute)}.present .pctl .cnt{color:#CFE0E4}
+ </style>
+ <div class="pv" id="pv"><div class="stage" id="stage" tabindex="0" aria-live="polite"></div>
+  <div class="pctl"><button class="btn" id="pprev">← 이전</button><span class="cnt" id="pcnt">1 / 59</span><button class="btn" id="pnext">다음 →</button><button class="btn pri" id="ppres">발표 모드 시작</button><label class="sr" for="pjump">슬라이드 이동</label><select class="btn" id="pjump" style="max-width:260px"></select></div><div class="pnote" id="pnote"></div></div>
+</div></section>
+
+<section class="sec panel" id="s-act"><div class="wrap">
+ <h2>학생 활동</h2>
+ <p class="lead">태블릿PC에서 누르며 진행합니다. 입력한 내용은 이 기기의 브라우저에만 저장되고 다른 곳으로 보내지 않습니다. 이름은 받지 않습니다.</p>
+ <style>
+ .lvbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}.lvbar b{font-size:15px;margin-right:4px}
+ .lv{font:500 17px var(--f-b);padding:10px 20px;border-radius:99px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;min-height:48px}.lv[aria-pressed="true"]{border-color:var(--teal);background:var(--teal-soft);color:var(--teal);font-weight:700}
+ .ms{margin-bottom:18px}.ms h3{font-size:24px;margin-bottom:4px}.ms .sub{color:var(--mute);margin:0 0 12px}
+ .ms .done{float:right;font-size:14px;font-weight:700;color:var(--teal)}
+ .sg{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr))}
+ .sc2{border:2px solid var(--line);border-radius:14px;padding:14px;background:var(--bg)}.sc2 .tt{font-size:19px;font-weight:700;display:flex;gap:10px;align-items:center}.sc2 .ic{font-size:30px;line-height:1}
+ .pic .sc2 .tt{font-size:24px}.pic .sc2 .ic{font-size:48px}
+ .mk{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.mk button{flex:1;min-width:120px;font:500 16px var(--f-b);padding:12px 8px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;min-height:52px}
+ .mk button[data-v="o"][aria-pressed="true"],.mk button[data-v="a"][aria-pressed="true"]{border-color:var(--ai);background:var(--ai-soft);color:var(--ai);font-weight:700}
+ .mk button[data-v="t"][aria-pressed="true"],.mk button[data-v="h"][aria-pressed="true"]{border-color:var(--human);background:var(--human-soft);color:var(--human);font-weight:700}
+ .mk button[data-v="n"][aria-pressed="true"]{border-color:var(--teal);background:var(--teal-soft);color:var(--teal);font-weight:700}
+ .fb{margin-top:8px;font-size:15px;color:var(--mute)}
+ .slots{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}.slot{flex:1;min-width:200px;min-height:84px;border:2px dashed var(--line);border-radius:14px;padding:10px;display:flex;align-items:center;gap:8px;font-size:17px}.slot .no{font:400 28px var(--f-d);color:var(--teal)}
+ .opt{display:flex;flex-direction:column;gap:8px;margin-top:10px}.opt button{text-align:left;font:500 17px var(--f-b);padding:12px 16px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;min-height:52px}.opt button[aria-pressed="true"]{border-color:var(--teal);background:var(--teal-soft);color:var(--teal);font-weight:700}
+ .opt button.h[aria-pressed="true"]{border-color:var(--human);background:var(--human-soft);color:var(--human)}.opt button.a[aria-pressed="true"]{border-color:var(--ai);background:var(--ai-soft);color:var(--ai)}
+ textarea.ta{width:100%;min-height:76px;margin-top:10px;font:400 17px var(--f-b);padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+ .aibox{background:var(--ai-soft);color:var(--ai);border-radius:12px;padding:12px 16px;margin:8px 0}.aibox ul{margin:6px 0 0;padding-left:20px}.mine{background:var(--human-soft);color:var(--human);border-radius:12px;padding:10px 16px;margin:8px 0}
+ .pcard{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}.pk{border:2px dashed var(--line);border-radius:14px;padding:14px;min-height:112px;background:var(--card)}.pk.on{border:2px solid var(--amber);background:var(--human-soft)}.pk .st{font-size:34px;color:var(--amber);line-height:1}.pk small{color:var(--mute);display:block}
+ .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.ex{background:var(--teal-soft);color:var(--ink);border-radius:14px;padding:14px 18px;margin-top:12px}.ex ul{margin:6px 0 0;padding-left:20px}
+ #rec{width:100%;min-height:120px;margin-top:10px;font:400 14px var(--f-b);padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+ </style>
+ <div class="lvbar" id="lvbar" role="group" aria-label="학생 수준"><b>학생 수준</b>
+  <button class="lv" data-l="pic" aria-pressed="false">그림형</button><button class="lv" data-l="sent" aria-pressed="false">문장형</button><button class="lv" data-l="write" aria-pressed="false">쓰기형</button></div>
+ <div id="stu"></div>
+</div></section>
+
+<section class="sec panel" id="s-game"><div class="wrap">
+ <h2>학습 게임</h2>
+ <p class="lead">우리 생활 놀이터는 태블릿PC로 하는 도트 스타일 게임입니다. 학생은 AI 로봇 친구와 도트 마을의 네 곳을 다니며 미션을 합니다.</p>
+ <style>.gl{display:inline-flex;align-items:center;gap:8px;font:700 18px var(--f-b);padding:14px 22px;border-radius:12px;background:var(--teal);color:#fff;text-decoration:none;min-height:52px}[data-theme="dark"] .gl{color:#0F1A1D}.gl:focus-visible{outline:3px solid var(--amber);outline-offset:2px}.gg{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-top:16px}.gg h3{font-size:20px;margin-bottom:6px}.gg ul{margin:6px 0 0;padding-left:20px}</style>
+ <p><a class="gl" href="https://aispe-eight.vercel.app/" target="_blank" rel="noopener">게임 열기 (새 창)</a></p>
+ <p class="lead" style="margin-top:10px">다른 사이트는 이 페이지 안에 넣을 수 없어 새 창으로 엽니다. 게임은 태블릿PC를 가로로 돌려야 시작됩니다.</p>
+ <div class="gg">
+  <div class="card"><h3>게임에서 하는 것</h3><ul><li>카드 끌기, 순서 놓기, 고르기, 말로 답하기</li><li>미션을 끝내면 마을에 불이 켜짐</li><li>별 모으기, 로봇 친구 꾸미기</li><li>나의 하루 약속 카드</li><li>교사용 활동 기록</li></ul></div>
+  <div class="card"><h3>수업과 연결</h3><ul><li>마을 네 곳을 미션 1~4에 대응해서 사용</li><li>미션 1. [05] AI 친구의 솜씨</li><li>미션 2. [06] 순서를 지켜라</li><li>미션 3. [06] 내가 맡을 일은?</li><li>미션 4. [12] 도움 받을까, 내가 정할까?</li></ul></div>
+  <div class="card"><h3>수업 전 준비</h3><ul><li>태블릿PC 충전과 소리 켜기</li><li>수업 전에 한 번 열어 첫 로딩이 끝났는지 확인</li><li>말로 답하기에서 마이크 허락이 나오면 교사가 허용</li><li>학생 수준(그림형, 문장형, 쓰기형)을 미리 정하기</li><li>게임 속 AI는 미리 준비한 응답만 보여 주기</li></ul></div>
+  <div class="card"><h3>사용 방법</h3><ul><li>슬라이드로 미션 방법을 설명한 뒤 학생이 개별로 게임 진행</li><li>끝난 학생은 약속 카드와 활동지 공통 1종 마무리</li><li>교사는 활동 기록으로 도움 정도를 확인해 평가표에 기록</li><li>게임이 안 열리면 학생 활동 탭이나 활동지로 같은 미션 진행</li></ul></div>
+ </div>
+ <p class="lead" style="margin-top:14px">게임 화면과 미션 문구는 이 페이지에서 확인하지 못했습니다. 위 연결은 수업 계획 기준이므로 게임의 실제 순서에 맞게 고쳐 쓰세요.</p>
+</div></section>
+
+<section class="sec panel" id="s-ws"><div class="wrap">
+ <h2>활동지</h2>
+ <p class="lead">공통 1종과 수준별 3종입니다. 브라우저 인쇄(Ctrl+P)로 인쇄하세요. 이 화면에서 인쇄가 열리지 않으면 아래 활동지 문서에서 내려받아 인쇄합니다.</p>
+ <style>
+ .wsbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+ .sheet{background:#fff;color:#111;border:1px solid var(--line);border-radius:14px;padding:28px 32px;font-size:18px;line-height:1.8}
+ .sheet h3{font-size:26px;color:#0B7F7F;margin:0 0 6px}.sheet h4{font:700 20px var(--f-b);margin:20px 0 4px;border-bottom:2px solid #0B7F7F;padding-bottom:2px}
+ .sheet p{margin:4px 0}.sheet .ln{border-bottom:1.5px solid #999;display:inline-block;min-width:240px}.sheet ul{margin:4px 0;padding-left:22px}.sheet li{margin:4px 0}
+ .sheet .lg{background:#E2F1F1;border-radius:8px;padding:6px 12px;margin:6px 0}.sheet .sm{border:2px dashed #0B7F7F;border-radius:8px;padding:6px 12px;margin-top:10px}.sheet ol{margin:4px 0;padding-left:24px}
+ .sheet .kb{background:#f2f6f7;border-radius:8px;padding:6px 12px;font-size:16px;margin:8px 0}
+ @media print{header.top,nav.tabs,.lvbar,.wsbar,.lead,#s-std,#s-ana,#s-proc,#s-flow,#s-mat,#s-ppt,#s-act,#s-eval,h2,.nopr{display:none!important}.sheet{border:0;padding:0}body{background:#fff}}
+ </style>
+ <div class="wsbar" id="wsbar"><button class="btn pri" data-s="common">공통 약속 카드</button><button class="btn" data-s="pic">그림형</button><button class="btn" data-s="sent">문장형</button><button class="btn" data-s="write">쓰기형</button>
+  <a class="btn nopr" href="https://claude.ai/artifact/H7jqASiQQZ4oSwepV46x7W" style="text-decoration:none;display:inline-flex;align-items:center">활동지 문서 열기</a></div>
+ <div class="sheet" id="sheet"></div>
+</div></section>
+
+<section class="sec panel" id="s-eval" style="padding-bottom:56px"><div class="wrap">
+ <h2>평가</h2>
+ <p class="lead">평가는 AI를 썼는지가 아니라 확인하고 판단하는 과정을 봅니다. 점수를 매기지 않고 도움 정도를 기록합니다.</p>
+ <div class="grid" style="margin-bottom:14px">
+  <div class="card"><b>평가 요소</b><ul style="margin:6px 0 0;padding-left:20px"><li>[05] AI 친구가 잘하는 일과 어려운 일을 구분한다</li><li>[06] 사람→AI→사람 순서를 알고 맡을 일을 정한다</li><li>[12] 도움 받을 일과 내가 정할 일을 구분한다</li></ul></div>
+  <div class="card"><b>평가 증거</b><ul style="margin:6px 0 0;padding-left:20px"><li>학생 활동 기록(수준, 선택, 고른 이유)</li><li>나의 하루 약속 카드</li><li>수준별 활동지</li><li>교사 관찰 기록(말하기, 가리키기 포함)</li></ul></div>
+ </div>
+ <div class="tw"><table>
+  <thead><tr><th>평가 요소</th><th>스스로 가능</th><th>도움 조금 필요</th><th>도움 많이 필요</th></tr></thead>
+  <tbody>
+   <tr><td>[05]</td><td>생활 사례를 구분하고 까닭을 말하거나 쓴다</td><td>장면 카드를 스스로 고르고 짧게 말한다</td><td>그림 카드와 음성 안내로 교사와 함께 고른다</td></tr>
+   <tr><td>[06]</td><td>순서와 단계별 역할을 정하고 까닭을 설명한다</td><td>순서 카드를 맞추고 역할을 고른다</td><td>교사와 함께 순서 카드를 놓고 역할 하나를 고른다</td></tr>
+   <tr><td>[12]</td><td>두 종류의 일을 구분하고 까닭을 설명한다</td><td>장면을 구분해 고른다</td><td>그림 장면 일부를 교사와 함께 구분한다</td></tr>
+  </tbody></table></div>
+ <p class="lead" style="margin-top:12px">쓰기 대신 말하기나 가리키기로 답한 경우도 같은 기준으로 기록합니다.</p>
+</div></section>
+</main>
+
+<script>
+(function(){
+var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+
+/* section nav */
+var tabs=$$('#tabbar button'),panels=$$('main .panel');
+function openTab(id,push){if(!document.getElementById(id))id='s-std';panels.forEach(function(p){p.classList.toggle('on',p.id===id)});tabs.forEach(function(b){b.setAttribute('aria-current',b.dataset.t===id?'true':'false')});if(push){try{history.replaceState(null,'','#'+id)}catch(e){try{location.hash=id}catch(_){}}window.scrollTo({top:0})}var cur=document.querySelector('#tabbar button[aria-current="true"]');if(cur&&cur.scrollIntoView)try{cur.scrollIntoView({inline:'center',block:'nearest'})}catch(e){}}
+tabs.forEach(function(b){b.addEventListener('click',function(){openTab(b.dataset.t,true)})});
+window.addEventListener('hashchange',function(){openTab((location.hash||'').slice(1),false)});
+openTab((location.hash||'').slice(1),false);
+
+/* slides */
+var K='#12343B',SK='#F7CDA5',OR='#E8772E',BL='#2F6BB5',AM='#F2B134',RD='#D9453B',GN='#3BA55D',GY='#DCE6E9',TL='#0E7C7B',BR='#5A3A22';
+function ln(c,w){return ' stroke="'+(c||K)+'" stroke-width="'+(w||2.5)+'" stroke-linejoin="round" stroke-linecap="round"'}
+function ps(x,y,s,shirt,m,hair){
+ var mo=m==='sad'?'<path d="M28 29q4-4 8 0"'+ln(K,1.8)+' fill="none"/>':m==='o'?'<ellipse cx="32" cy="28" rx="2.2" ry="2.8" fill="'+K+'"/>':'<path d="M27.5 26.5q4.5 4.5 9 0"'+ln(K,1.8)+' fill="none"/>';
+ return '<g transform="translate('+x+' '+y+') scale('+s+')"><path d="M10 64c0-14 9-22 22-22s22 8 22 22z" fill="'+shirt+'"/><path d="M26 32h12v13q-6 5-12 0z" fill="'+SK+'"/><path d="M24 43q8 8 16 0" stroke="#fff" stroke-width="2" fill="none" opacity=".6"/><circle cx="32" cy="22" r="12" fill="'+SK+'"/><path d="M20 21c-1-10 6-14 12-14s13 4 12 14c-4-3-8-5-12-5s-8 2-12 5z" fill="'+(hair||BR)+'"/><circle cx="27.5" cy="23" r="1.7" fill="'+K+'"/><circle cx="36.5" cy="23" r="1.7" fill="'+K+'"/>'+mo+'</g>';
+}
+function hrt(x,y,s,c){return '<path transform="translate('+x+' '+y+') scale('+s+')" d="M16 28C2 18 0 8 7 4c5-3 9 0 9 4 0-4 4-7 9-4 7 4 5 14-9 24z" fill="'+(c||RD)+'"/>'}
+var HAND='<path d="M20 34V18a3.5 3.5 0 017 0v12V12a3.5 3.5 0 017 0v18V14a3.5 3.5 0 017 0v18V20a3.5 3.5 0 017 0v22c0 11-8 18-17 18-8 0-13-4-17-11l-6-10a3.5 3.5 0 016-3z" fill="'+SK+'"'+ln(K,2)+'/>';
+var ROBOT='<rect x="30" y="8" width="4" height="10" fill="'+BL+'"/><circle cx="32" cy="8" r="4.5" fill="'+AM+'"/><rect x="12" y="18" width="40" height="32" rx="9" fill="'+BL+'"/><circle cx="23" cy="33" r="6" fill="#fff"/><circle cx="41" cy="33" r="6" fill="#fff"/><circle cx="23" cy="33" r="2.8" fill="'+K+'"/><circle cx="41" cy="33" r="2.8" fill="'+K+'"/><rect x="22" y="42" width="20" height="4" rx="2" fill="#fff"/><rect x="5" y="29" width="7" height="12" rx="3.5" fill="'+BL+'"/><rect x="52" y="29" width="7" height="12" rx="3.5" fill="'+BL+'"/><rect x="22" y="50" width="20" height="8" rx="3" fill="#7FA6DA"/>';
+function face(c,m){return '<circle cx="32" cy="32" r="25" fill="'+c+'"'+ln(K,2.5)+'/><circle cx="23" cy="27" r="3" fill="'+K+'"/><circle cx="41" cy="27" r="3" fill="'+K+'"/>'+(m==='smile'?'<path d="M19 38q13 14 26 0"'+ln(K,3)+' fill="none"/>':'<path d="M22 44h20"'+ln(K,3)+' fill="none"/>')}
+var IC={
+robot:ROBOT,
+tablet:'<rect x="4" y="12" width="56" height="40" rx="7" fill="#2B3A42"/><rect x="10" y="18" width="44" height="28" rx="3" fill="#7FB8E6"/><circle cx="32" cy="32" r="10" fill="#fff"/><path d="M29 27l9 5-9 5z" fill="'+BL+'"/><circle cx="57" cy="32" r="1.6" fill="#8FA3AD"/>',
+paper:'<path d="M12 4h30l12 12v44H12z" fill="#fff"'+ln(K,2.5)+'/><path d="M42 4v12h12" fill="#DCE6E9"'+ln(K,2.5)+'/><path d="M19 26h26M19 34h26M19 42h16" stroke="'+BL+'" stroke-width="3" stroke-linecap="round"/><path d="M40 52l12-12 5 5-12 12-7 2z" fill="'+AM+'"'+ln(K,2)+'/>',
+human:ps(0,0,1,OR),
+think:ps(-4,14,.68,OR)+'<ellipse cx="45" cy="17" rx="16" ry="12" fill="#fff"'+ln(K,2)+'/><circle cx="29" cy="32" r="2.6" fill="#fff"'+ln(K,1.6)+'/><circle cx="33" cy="27" r="3.6" fill="#fff"'+ln(K,1.6)+'/><text x="45" y="24" text-anchor="middle" font-size="19" font-weight="700" fill="'+OR+'">?</text>',
+help:'<g transform="translate(-3 8) scale(.78)">'+ROBOT+'</g><g transform="translate(32 20) rotate(-10) scale(.55)">'+HAND+'</g>',
+decide:'<circle cx="32" cy="32" r="24" fill="#fff" stroke="'+OR+'" stroke-width="5"/><path d="M19 33l9 9 18-20" stroke="'+OR+'" stroke-width="6.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+o:'<circle cx="32" cy="32" r="20" fill="none" stroke="'+BL+'" stroke-width="9"/>',
+tri:'<path d="M32 10L55 52H9z" fill="none" stroke="'+OR+'" stroke-width="8" stroke-linejoin="round"/>',
+map:'<path d="M4 16l17-6 22 6 17-6v38l-17 6-22-6-17 6z" fill="'+GY+'"'+ln(K,2.5)+'/><path d="M21 10v38M43 16v38" stroke="'+K+'" stroke-width="2"/><path d="M8 42q10-9 18-3t15-9" stroke="'+BL+'" stroke-width="3.5" fill="none" stroke-dasharray="4 3"/><path d="M46 6c-6 0-10 4-10 9 0 7 10 17 10 17s10-10 10-17c0-5-4-9-10-9z" fill="'+RD+'"/><circle cx="46" cy="15" r="3.8" fill="#fff"/>',
+trans:'<rect x="3" y="7" width="33" height="25" rx="6" fill="'+BL+'"/><path d="M10 32l-3 10 12-10z" fill="'+BL+'"/><text x="19.5" y="26" text-anchor="middle" font-size="18" font-weight="700" fill="#fff">A</text><rect x="28" y="28" width="33" height="25" rx="6" fill="'+OR+'"/><path d="M54 53l3 9-12-9z" fill="'+OR+'"/><text x="44.5" y="47" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">가</text>',
+music:'<path d="M26 44V14l28-7v32" stroke="'+K+'" stroke-width="4" fill="none" stroke-linejoin="round"/><path d="M26 22l28-7" stroke="'+K+'" stroke-width="6"/><ellipse cx="18" cy="45" rx="9" ry="7" fill="'+BL+'"/><ellipse cx="46" cy="40" rx="9" ry="7" fill="'+BL+'"/><path d="M6 20q-2-7 3-11M58 56q3-5 0-9" stroke="'+AM+'" stroke-width="3" fill="none" stroke-linecap="round"/>',
+art:'<rect x="5" y="9" width="54" height="42" rx="5" fill="#fff"'+ln(K,3)+'/><circle cx="21" cy="23" r="6" fill="'+AM+'"/><path d="M7 49l17-19 10 10 9-9 14 18z" fill="'+GN+'"/><path d="M50 6l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="'+AM+'"/><rect x="26" y="54" width="12" height="4" rx="2" fill="'+K+'"/>',
+lunch:'<path d="M7 32h50c0 14-10 24-25 24S7 46 7 32z" fill="'+OR+'"'+ln(K,2.5)+'/><path d="M11 32q4-17 21-17t21 17z" fill="#fff"'+ln(K,2.5)+'/><path d="M24 24q2 3 6 3M38 22q2 3 5 3" stroke="#C8D3D8" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M20 8q4 3 0 7M32 4q4 3 0 7M44 8q4 3 0 7" stroke="'+K+'" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M50 4l-8 22" stroke="'+BR+'" stroke-width="3" stroke-linecap="round"/>',
+sadf:ps(0,0,1,AM,'sad')+'<path d="M24 31q-4 6 0 8 4-2 0-8z" fill="#6CB8F0"/>',
+rule:ps(-4,22,.52,OR)+ps(17,22,.52,BL)+ps(38,22,.52,GN)+'<rect x="10" y="3" width="44" height="18" rx="5" fill="#fff"'+ln(K,2)+'/><path d="M17 12l4 4 7-8" stroke="'+GN+'" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M33 12h15" stroke="'+K+'" stroke-width="3" stroke-linecap="round"/>',
+weather:'<circle cx="23" cy="24" r="11" fill="'+AM+'"/><path d="M23 4v6M5 24h6M10 11l4 4M36 11l-4 4M10 37l4-4" stroke="'+AM+'" stroke-width="3.5" stroke-linecap="round"/><path d="M20 56h30a10.5 10.5 0 000-21 14 14 0 00-27-3 11 11 0 00-3 24z" fill="#fff"'+ln(K,2.5)+'/>',
+dict:'<path d="M4 12q14-5 28 2v40q-14-7-28-2z" fill="#fff"'+ln(K,2.5)+'/><path d="M60 12q-14-5-28 2v40q14-7 28-2z" fill="#F2F7FA"'+ln(K,2.5)+'/><text x="18" y="38" text-anchor="middle" font-size="17" font-weight="700" fill="'+BL+'">가</text><path d="M40 26h14M40 34h14M40 42h10" stroke="'+K+'" stroke-width="2.5" stroke-linecap="round"/>',
+idea:'<circle cx="32" cy="19" r="13" fill="'+AM+'"'+ln(K,2.5)+'/><rect x="26" y="31" width="12" height="7" rx="2" fill="'+GY+'"'+ln(K,2)+'/><path d="M32 2v-1M12 8l-3-3M52 8l3-3M5 20H2M62 20h-3" stroke="'+AM+'" stroke-width="3" stroke-linecap="round"/>'+ps(16,34,.5,OR),
+comfort:ps(-6,10,.62,AM,'sad')+ps(30,10,.62,OR)+hrt(23,0,.8)+'<path d="M24 52q8 5 16 0" stroke="'+K+'" stroke-width="2.5" fill="none" stroke-linecap="round"/>',
+peace:ps(-4,8,.58,OR)+ps(36,8,.58,BL)+'<rect x="20" y="42" width="24" height="12" rx="6" fill="'+SK+'"'+ln(K,2.5)+'/><path d="M32 42v12" stroke="'+K+'" stroke-width="2"/>'+hrt(26,0,.5),
+cal:'<rect x="6" y="10" width="52" height="46" rx="6" fill="#fff"'+ln(K,2.5)+'/><path d="M6 16a6 6 0 016-6h40a6 6 0 016 6v8H6z" fill="'+RD+'"/><path d="M18 5v10M46 5v10" stroke="'+K+'" stroke-width="4" stroke-linecap="round"/><text x="19" y="44" text-anchor="middle" font-size="14" font-weight="700" fill="'+BL+'">토</text><text x="45" y="44" text-anchor="middle" font-size="14" font-weight="700" fill="'+OR+'">일</text>',
+poster:'<rect x="9" y="4" width="46" height="56" rx="4" fill="#fff"'+ln(K,2.5)+'/><rect x="14" y="9" width="36" height="9" rx="2" fill="'+BL+'"/><circle cx="42" cy="29" r="4.5" fill="'+AM+'"/><path d="M20 47v-10" stroke="'+BR+'" stroke-width="4"/><circle cx="20" cy="31" r="8" fill="'+GN+'"/><path d="M14 52h36" stroke="'+K+'" stroke-width="2.5" stroke-linecap="round"/>',
+bus:'<rect x="4" y="12" width="56" height="38" rx="8" fill="'+AM+'"'+ln(K,2.5)+'/><rect x="9" y="18" width="12" height="11" rx="2" fill="#CFEAF7"/><rect x="26" y="18" width="12" height="11" rx="2" fill="#CFEAF7"/><rect x="43" y="18" width="12" height="11" rx="2" fill="#CFEAF7"/><text x="32" y="43" text-anchor="middle" font-size="11" font-weight="700" fill="'+K+'">12</text><circle cx="17" cy="51" r="6" fill="'+K+'"/><circle cx="47" cy="51" r="6" fill="'+K+'"/><circle cx="17" cy="51" r="2.5" fill="#fff"/><circle cx="47" cy="51" r="2.5" fill="#fff"/>',
+lib:'<path d="M3 24L32 7l29 17z" fill="'+BL+'"/><rect x="7" y="24" width="50" height="5" fill="#fff"'+ln(K,2)+'/><rect x="11" y="30" width="7" height="20" fill="#fff"'+ln(K,2)+'/><rect x="23" y="30" width="7" height="20" fill="#fff"'+ln(K,2)+'/><rect x="35" y="30" width="7" height="20" fill="#fff"'+ln(K,2)+'/><rect x="47" y="30" width="7" height="20" fill="#fff"'+ln(K,2)+'/><rect x="3" y="50" width="58" height="8" rx="2" fill="'+GY+'"'+ln(K,2)+'/>',
+teacher:'<rect x="27" y="4" width="35" height="26" rx="3" fill="#1D5A4F" stroke="#8B5A2B" stroke-width="2.5"/><path d="M33 13h16M33 21h23" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>'+ps(-6,14,.78,TL),
+family:'<path d="M3 20L32 3l29 17" stroke="'+K+'" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'+ps(-3,20,.55,OR)+ps(33,20,.55,BL)+ps(15,32,.46,GN),
+friend:ps(-4,8,.62,OR)+ps(26,8,.62,GN,'smile','#222')+hrt(24,0,.5),
+check:'<circle cx="32" cy="32" r="26" fill="'+GN+'"/><path d="M18 33l10 10 19-22" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+eye:'<path d="M3 32q29-27 58 0q-29 27-58 0z" fill="#fff"'+ln(K,2.5)+'/><circle cx="32" cy="32" r="11" fill="'+BL+'"/><circle cx="32" cy="32" r="5" fill="'+K+'"/><circle cx="35.5" cy="28.5" r="2.2" fill="#fff"/>',
+star:'<path d="M32 5l8 17 18 2-13 13 3 18-16-9-16 9 3-18L6 24l18-2z" fill="'+AM+'" stroke="#C98A00" stroke-width="2.5" stroke-linejoin="round"/>',
+q:'<circle cx="32" cy="32" r="26" fill="'+TL+'"/><text x="32" y="46" text-anchor="middle" font-size="38" font-weight="700" fill="#fff">?</text>',
+hand:HAND,
+speech:'<rect x="4" y="8" width="56" height="37" rx="9" fill="#fff"'+ln(K,2.5)+'/><path d="M15 45v13l13-13" fill="#fff"'+ln(K,2.5)+'/><path d="M15 20h34M15 28h26M15 36h30" stroke="'+BL+'" stroke-width="3" stroke-linecap="round"/>',
+card:'<rect x="9" y="6" width="36" height="46" rx="5" fill="#fff"'+ln(K,2.5)+'/><path d="M16 18h22M16 26h16" stroke="'+BL+'" stroke-width="3" stroke-linecap="round"/><path d="M38 34l20 9-9 3 5 10-5 3-5-10-6 6z" fill="'+K+'"/>',
+book:'<path d="M4 12q14-5 28 2v40q-14-7-28-2z" fill="#fff"'+ln(K,2.5)+'/><path d="M60 12q-14-5-28 2v40q14-7 28-2z" fill="#F2F7FA"'+ln(K,2.5)+'/><path d="M11 24h14M11 32h14M11 40h10M39 24h14M39 32h14M39 40h10" stroke="'+BL+'" stroke-width="2.5" stroke-linecap="round"/>',
+pencil:'<path d="M10 50l6-18 28-28 12 12-28 28z" fill="'+AM+'"'+ln(K,2.5)+'/><path d="M10 50l6-18 12 12z" fill="'+SK+'"'+ln(K,2.5)+'/><path d="M40 8l12 12" stroke="'+K+'" stroke-width="2.5"/><path d="M6 58h30" stroke="'+K+'" stroke-width="3" stroke-linecap="round"/>',
+smile:face(GN,'smile'),
+meh:face(AM,'meh'),
+sticker:'<circle cx="32" cy="32" r="26" fill="#FFF4D6" stroke="'+AM+'" stroke-width="3" stroke-dasharray="5 4"/>'+'<path d="M32 14l5 11 12 1-9 8 3 12-11-7-11 7 3-12-9-8 12-1z" fill="'+AM+'"/>',
+bubble:'<rect x="4" y="8" width="56" height="36" rx="9" fill="#fff"'+ln(K,2.5)+'/><path d="M14 44v13l14-13" fill="#fff"'+ln(K,2.5)+'/><circle cx="22" cy="26" r="3.2" fill="'+BL+'"/><circle cx="32" cy="26" r="3.2" fill="'+BL+'"/><circle cx="42" cy="26" r="3.2" fill="'+BL+'"/>'
+};
+function svg(n){return '<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">'+(IC[n]||'')+'</svg>'}
+function ic(n){return '<span class="ic">'+svg(n)+'</span>'}
+function C(c,b,s,i,z){return '<div class="sc '+c+(z?' '+z:'')+'">'+(i?ic(i):'')+'<b>'+b+'</b>'+(s?'<small>'+s+'</small>':'')+'</div>'}
+function Rw(a){return '<div class="row">'+a.join('')+'</div>'}
+function Bn(t){return '<div class="bn">'+t+'</div>'}
+function Tx(t){return '<p>'+t+'</p>'}
+function Sd(t,body,n,cls){return {t:t,h:'<div class="sl '+(cls||'')+'"><h3>'+t+'</h3>'+body+'</div>',n:n}}
+function Big(i,b,s,x){return '<div class="split"><div class="bigic">'+svg(i)+'</div><div class="bigtx"><b>'+b+'</b>'+(s?'<small>'+s+'</small>':'')+(x||'')+'</div></div>'}
+function Ar(){return '<span class="arr">→</span>'}
+function Flow(){return '<div class="row">'+C('h','1 생각','사람이 먼저 생각해요','think')+Ar()+C('a','2 도움','AI 친구가 도와줘요','help')+Ar()+C('h','3 결정','내가 확인하고 정해요','decide')+'</div>'}
+function Slots(){return '<div class="row slots"><div class="slot">1</div><div class="slot">2</div><div class="slot">3</div></div>'}
+function Ch(o,t){return '<div class="row ch">'+C('a','○ '+o,'','o','sm')+C('h','△ '+t,'','tri','sm')+'</div>'}
+function Q(t,i,name,sub,o,tt,note){return Sd(t,Big(i,name,sub)+Ch(o,tt),note)}
+var M1O='AI 친구가 잘해요',M1T='AI 친구는 어려워요',M4O='AI 친구에게 도움 받아요',M4T='내가 정하거나 사람이 필요해요';
+var SL=[
+ {t:'표지',h:'<div class="sl dk cv"><span class="cvtag">특수학교 중·고등부 · 읽걷쓰AI</span><h3 class="cvt">AI 친구가 잘하는 일,<br>내가 맡을 일 정하기</h3><div class="cvrow"><div class="cvi">'+svg('human')+'<b>사람</b></div><span class="cva">→</span><div class="cvi ai">'+svg('robot')+'<b>AI 친구</b></div><span class="cva">→</span><div class="cvi">'+svg('human')+'<b>사람</b></div></div><div class="cvps"><span>1차시 AI 친구가 잘하는 일</span><span>2차시 내가 맡을 일 정하기</span></div></div>',n:'수업 전 준비: 태블릿PC 충전, 학습 게임(우리 생활 놀이터) 열어 두기(가로 화면), 수준별 활동지 배부, 약속 카드와 스티커. 수준(그림형, 문장형, 쓰기형)은 교사가 미리 정해 둔다.'},
+ Sd('1차시 목표',Rw([C('a','AI 친구가 잘하는 일과 어려운 일을 알아요','','robot'),C('h','사람 → AI → 사람 순서를 알아요','','think')])+Bn('목표를 같이 읽어요'),'목표를 천천히 소리 내어 읽는다. 학생이 따라 읽거나 그림 카드를 가리키게 한다.'),
+ Sd('1차시 오늘 할 일',Rw([C('g','도입','5분','speech','sm'),C('g','미션 1','10분','map','sm'),C('g','미션 2','15분','think','sm'),C('g','정리','10분','star','sm')])+Bn('전체 40분 · 미션을 끝내면 별을 모아요'),'시간표를 그림 순서대로 가리키며 보여 준다. 시간은 학급 상황에 맞게 조절한다.'),
+ Sd('미션은 이렇게 해요',Rw([C('g','1 함께 보기','선생님과 방법을 알아요','teacher','sm'),Ar(),C('g','2 학습 게임','태블릿PC로 혼자 해요','tablet','sm'),Ar(),C('g','3 활동지','까닭을 말하거나 써요','paper','sm'),Ar(),C('g','4 함께 확인','정답과 까닭을 말해요','check','sm')])+Bn('미션마다 이 순서로 해요'),'모든 미션이 같은 순서다. 슬라이드 오른쪽 위의 표시(학습 게임, 활동지, 함께 확인)를 보고 지금 무엇을 할 때인지 안내한다. 미션 시간 안에서 게임과 활동지 시간을 나누어 쓴다.'),
+ Sd('오늘 만날 AI 로봇 친구',Big('robot','안녕! 나는 AI 로봇 친구야','잘하는 일도 있고, 어려운 일도 있어요',Bn('AI 친구와 함께 미션을 해요')),'AI 로봇 친구는 게임과 활동지에서 학생을 돕는 친구로 나온다. AI가 어떻게 만들어지고 움직이는지는 설명하지 않는다. 게임 속 AI는 미리 준비한 응답이다.'),
+ Sd('도입 AI를 어디에서 봤나요?',Rw([C('a','길 찾기','지도 앱','map','sm'),C('a','번역','말을 바꿔 주기','trans','sm'),C('a','노래 추천','좋아할 노래','music','sm'),C('a','그림 만들기','말하면 그려 주기','art','sm')])+Bn('내가 써 본 것에 손을 들어 보세요'),'발문: 집이나 학교에서 이런 것을 써 본 적이 있나요? 정답은 없다. 경험을 말로 나누는 활동이다. 계정이나 개인정보는 말하지 않도록 안내한다. 5분.'),
+ Sd('도입 이야기 나누기',Rw([C('g','내가 써 본 것은?','카드를 가리켜요','card','sm'),C('g','누구와 같이 썼나요?','가족, 친구, 선생님','family','sm'),C('g','도움이 되었나요?','네 · 아니요 · 몰라요','smile','sm')])+Rw([C('h','손들기','','hand','sm'),C('h','카드 가리키기','','card','sm'),C('h','말하기','','speech','sm')]),'세 질문 중 하나만 골라도 된다. 아래 세 가지 답하는 방법 중 학생에게 맞는 것을 고르게 한다. 학생 답을 칠판에 한두 개 적어 두면 미션 1과 이어진다.'),
+ Sd('수업에서 쓰는 표시',Rw([C('a','○','AI 친구가 잘해요<br>AI 친구에게 도움 받아요','robot'),C('h','△','AI 친구는 어려워요<br>내가 정해요','human')])+Bn('파란색은 AI 친구, 주황색은 사람이에요'),'활동지와 게임에서 같은 표시를 쓴다는 점을 먼저 같이 읽는다. 학생이 ○와 △를 손으로 만들어 보게 한다.'),
+ Sd('미션 1. AI 친구의 솜씨: 방법',Rw([C('g','1 읽어요','카드를 읽어요','book'),C('g','2 골라요','○ 또는 △','o'),C('g','3 말해요','왜 그런지 말해요','speech')])+Bn('어려우면 선생님께 읽어 달라고 해요'),'학습 목표 [05]: AI 친구가 잘하는 일과 어려운 일을 사람과 비교해 안다. 방법 3단계를 손가락으로 세며 안내한다. 10분 시작.'),
+ Sd('미션 1. 카드 6장',Rw([C('g','길 찾기','','map','sm'),C('g','번역하기','','trans','sm'),C('g','노래 추천하기','','music','sm')])+Rw([C('g','급식 맛 느끼기','','lunch','sm'),C('g','속상한 친구 마음 알아채기','','sadf','sm'),C('g','우리 반 약속 정하기','','rule','sm')])+Bn('○ 일까요, △ 일까요?'),'먼저 6장을 한눈에 보여 준다. 그림형은 4장(길 찾기, 번역, 급식 맛, 친구 마음)만 사용한다. 이어지는 슬라이드에서 한 장씩 크게 보여 준다.'),
+ Sd('미션 1. 학습 게임 시간',Big('tablet','태블릿PC로 학습 게임을 해요','마을 첫째 장소에서 미션 1을 해요 · 4분',Rw([C('g','1 가로로 들어요','태블릿PC를 가로로 돌려요','tablet','xs'),C('g','2 장소로 가요','AI 로봇 친구와 함께 가요','map','xs'),C('g','3 카드를 골라요','○ 또는 △ 를 눌러요','o','xs')])),'게임 시간: 학생이 개별로 게임을 한다. 마을의 장소 순서는 게임의 실제 순서에 맞게 바꿔 말한다. 끝난 학생은 손을 들게 하고 활동 기록을 확인한다. 게임이 안 되는 학생은 활동지로 바로 간다. 4분.','tight'),
+ Sd('미션 1. 활동지 시간',Big('paper','활동지에 까닭을 말하거나 써요','내 수준의 활동지 미션 1쪽 · 2분',Rw([C('g','그림형','○ △ 붙이기','card','xs'),C('g','문장형','까닭 문장 고르기','speech','xs'),C('g','쓰기형','까닭 한 문장 쓰기','pencil','xs')])),'활동지 시간: 게임을 마친 학생부터 수준별 활동지 미션 1쪽을 한다. 그림형은 ○ △ 붙이기, 문장형은 까닭 문장 고르기, 쓰기형은 까닭 한 문장 쓰기. 2분.','tight'),
+ Q('미션 1. 같이 확인 · 첫째 카드','map','길 찾기','AI 친구가 잘할까요?',M1O,M1T,'게임과 활동지를 마친 뒤 전체가 함께 확인한다. 학생이 고른 것을 묻고 까닭을 듣는다. 정답 ○. 지도를 보고 길을 알려 줘요. 학생이 ○ 또는 △ 를 고르면 바로 정답을 말하지 않고 까닭을 묻는다.'),
+ Q('미션 1. 같이 확인 · 둘째 카드','lunch','급식 맛 느끼기','AI 친구가 잘할까요?',M1O,M1T,'게임과 활동지를 마친 뒤 전체가 함께 확인한다. 학생이 고른 것을 묻고 까닭을 듣는다. 정답 △. 맛은 사람이 입으로 느낀다. 오늘 급식 이야기를 하며 학생 경험과 이어 준다.'),
+ Q('미션 1. 같이 확인 · 셋째 카드','trans','번역하기','AI 친구가 잘할까요?',M1O,M1T,'게임과 활동지를 마친 뒤 전체가 함께 확인한다. 학생이 고른 것을 묻고 까닭을 듣는다. 정답 ○. 말을 다른 말로 바꿔 줘요. 그림형은 이 카드를 건너뛰어도 된다.'),
+ Q('미션 1. 같이 확인 · 넷째 카드','sadf','속상한 친구 마음 알아채기','AI 친구가 잘할까요?',M1O,M1T,'게임과 활동지를 마친 뒤 전체가 함께 확인한다. 학생이 고른 것을 묻고 까닭을 듣는다. 정답 △. 친구 마음은 사람이 곁에서 알아채요. 가상 친구 이야기로만 하고 학생 개인 경험을 묻지 않는다.'),
+ Q('미션 1. 같이 확인 · 다섯째 카드','music','노래 추천하기','AI 친구가 잘할까요?',M1O,M1T,'게임과 활동지를 마친 뒤 전체가 함께 확인한다. 학생이 고른 것을 묻고 까닭을 듣는다. 정답 ○. 좋아할 노래를 골라 줘요. 문장형과 쓰기형 학생 중심으로 사용한다.'),
+ Q('미션 1. 같이 확인 · 여섯째 카드','rule','우리 반 약속 정하기','AI 친구가 잘할까요?',M1O,M1T,'게임과 활동지를 마친 뒤 전체가 함께 확인한다. 학생이 고른 것을 묻고 까닭을 듣는다. 정답 △. 우리가 이야기해서 정해요. 문장형과 쓰기형 학생 중심으로 사용한다.'),
+ Sd('미션 1. 정답 ○',Rw([C('a','길 찾기','지도를 보고 알려 줘요','map'),C('a','번역','말을 바꿔 줘요','trans'),C('a','노래 추천','좋아할 노래를 골라 줘요','music')])+Bn('○ AI 친구가 잘해요'),'정답을 맞히는 것보다 까닭을 말하는 것이 중요하다. AI 작동 원리는 설명하지 않는다.'),
+ Sd('미션 1. 정답 △',Rw([C('h','급식 맛','사람이 입으로 느껴요','lunch'),C('h','친구 마음','사람이 알아채요','sadf'),C('h','반 약속','우리가 이야기해서 정해요','rule')])+Bn('△ AI 친구는 어려워요'),'사람은 몸과 감각으로 느끼고, 마음을 헤아리고, 함께 정한다는 점을 짚는다.'),
+ Sd('미션 1. 이유 말하기',Rw([C('h','사람은 입으로 맛을 볼 수 있어요','','lunch','sm'),C('h','사람은 마음을 느낄 수 있어요','','sadf','sm'),C('a','AI 친구는 지도를 보고 길을 알려 줘요','','map','sm')])+Bn('한 가지를 골라 말해 보세요'),'문장 카드 중 하나를 골라 따라 말하게 한다. 쓰기형은 자기 말로 한 문장을 쓴다. 학생이 고른 이유를 교사가 기록한다. 미션 1 끝.'),
+ Sd('미션 2. 순서를 지켜라: 방법',Flow()+Bn('일을 할 때 누가 먼저 생각할까요?'),'학습 목표 [06]: 사람이 먼저 생각하고 AI가 돕고 사람이 확인해서 정한다는 흐름을 안다. 색으로 사람과 AI를 구분해 보여 준다. 15분 시작.'),
+ Sd('미션 2. 상황',Big('map','주말에 가고 싶은 곳까지 길을 알아봐요','가상의 장소와 가상의 버스예요',Bn('누가 먼저 생각할까요?')),'실제 지명과 학교 이름은 쓰지 않는다. 장소는 학급에 맞게 바꿔도 된다.'),
+ Sd('미션 2. 순서 카드',Rw([C('a','AI 친구가 길을 알려 줘요','','help','sm'),C('h','맞는지 확인하고 내가 결정해요','','decide','sm'),C('h','가고 싶은 곳을 정해요','','think','sm')])+Slots()+Bn('카드를 순서대로 1, 2, 3에 놓아요'),'카드를 일부러 섞어 보여 준다. 학생이 카드를 눌러 순서대로 놓거나 활동지에 1, 2, 3을 쓴다. 정답은 바로 말하지 않는다.'),
+ Sd('미션 2. 학습 게임 시간',Big('tablet','태블릿PC로 학습 게임을 해요','마을 둘째 장소에서 미션 2을 해요 · 5분',Rw([C('g','1 가로로 들어요','태블릿PC를 가로로 돌려요','tablet','xs'),C('g','2 장소로 가요','AI 로봇 친구와 함께 가요','map','xs'),C('g','3 카드를 놓아요','1, 2, 3 순서로 놓아요','decide','xs')])),'게임 시간: 순서 카드를 1, 2, 3에 놓는 활동이다. 마을의 장소 순서는 게임의 실제 순서에 맞게 바꿔 말한다. 끝난 학생은 손을 들게 한다. 5분.','tight'),
+ Sd('미션 2. 활동지 시간',Big('paper','활동지에 까닭을 말하거나 써요','내 수준의 활동지 미션 2쪽 · 4분',Rw([C('g','그림형','그림 카드 붙이기','card','xs'),C('g','문장형','순서 문장 고르기','speech','xs'),C('g','쓰기형','내 결정 한 문장 쓰기','pencil','xs')])),'활동지 시간: 게임을 마친 학생부터 활동지 미션 2쪽을 한다. 그림형은 그림 카드 순서 붙이기, 문장형은 순서 문장 고르기, 쓰기형은 내 결정 한 문장 쓰기. 4분.','tight'),
+ Sd('미션 2. 순서 정답',Flow()+Tx('먼저 정하는 사람도, 마지막에 정하는 사람도 나예요.'),'순서가 달라진 학생은 카드를 다시 놓게 한다. 발문: 누가 먼저 생각하나요? 누가 마지막에 정하나요?'),
+ Sd('1 내가 먼저 생각해요',Big('think','가고 싶은 곳을 먼저 생각해요','손을 머리에 대요'),'손동작: 머리에 손을 댄다. 학생이 가고 싶은 가상의 장소를 하나 말하거나 그림 카드로 고른다.'),
+ Sd('2 AI 친구가 도와줘요',Big('help','AI 친구가 길을 알려 줘요','손을 앞으로 내밀어요'),'손동작: 손을 앞으로 내민다. AI 친구는 도와주는 역할이다. 길을 알려 주지만 어디에 갈지는 정하지 않는다.'),
+ Sd('3 내가 확인하고 정해요',Big('decide','맞는지 보고 내가 정해요','손으로 동그라미를 만들어요'),'손동작: 손으로 동그라미를 만든다. 마지막에 확인하고 정하는 사람은 항상 나라는 점을 강조한다.'),
+ Sd('미션 2. AI 친구의 답',Rw([C('a','AI 친구의 답','버스 12번을 타요<br>학교 앞 정류장에서 내려요<br>도서관은 정류장 건너편이에요','bus'),C('h','내가 아는 것','도서관은 정류장 옆에 있어요','lib')])+Bn('다른 부분이 있을까요?'),'AI 답에는 틀린 부분이 한 곳 들어 있다(도서관 위치). 학생이 찾도록 기다려 준다. 그림에서 위치가 다르다는 것을 가리키게 해도 된다.'),
+ Sd('미션 2. 어떻게 할까요?',Rw([C('g','다른 부분이 있어요','','eye'),C('g','그대로 써도 돼요','','check'),C('g','선생님께 물어봐요','','teacher')])+Bn('AI 친구도 틀릴 수 있어요. 마지막에 정하는 사람은 나예요'),'세 선택 모두 말로 이유를 들어 본다. 그대로 쓴다고 한 학생에게는 내가 아는 것과 비교해 보게 한다. 쓰기형은 내 결정을 한 문장으로 쓴다. 미션 2 끝.'),
+ Sd('1차시 정리',Rw([C('h','생각','손을 머리에 대요','think','xs'),C('a','도움','손을 앞으로 내밀어요','help','xs'),C('h','결정','손으로 동그라미를 만들어요','decide','xs')])+Rw([C('g','AI 친구가 잘하는 일을 하나 말할 수 있어요','','robot','xs'),C('g','마지막에 확인하고 정하는 사람은 나예요','','human','xs')])+Bn('약속 카드 1칸에 스티커를 붙여요'),'손동작을 2~3번 반복한다. 자기 점검은 엄지 표시나 얼굴 카드로 답하게 한다. 점수를 매기지 않는다. 10분.','dk tight'),
+ Sd('2차시 목표',Rw([C('h','내가 맡을 일을 정해요','','human'),C('a','도움 받을 일과 내가 정할 일을 나눠요','','robot')])+Bn('목표를 같이 읽어요'),'목표를 읽는다. 2차시는 [06] 전반과 [12]를 다룬다.'),
+ Sd('2차시 오늘 할 일',Rw([C('g','도입','5분','think','sm'),C('g','미션 3','12분','poster','sm'),C('g','미션 4','13분','weather','sm'),C('g','정리','10분','star','sm')])+Bn('전체 40분 · 미션을 끝내면 별을 모아요'),'시간표를 그림 순서대로 가리키며 보여 준다. 시간은 학급 상황에 맞게 조절한다.'),
+ Sd('미션은 이렇게 해요 · 다시 보기',Rw([C('g','1 함께 보기','선생님과 방법을 알아요','teacher','sm'),Ar(),C('g','2 학습 게임','태블릿PC로 혼자 해요','tablet','sm'),Ar(),C('g','3 활동지','까닭을 말하거나 써요','paper','sm'),Ar(),C('g','4 함께 확인','정답과 까닭을 말해요','check','sm')])+Bn('미션마다 이 순서로 해요'),'모든 미션이 같은 순서다. 슬라이드 오른쪽 위의 표시(학습 게임, 활동지, 함께 확인)를 보고 지금 무엇을 할 때인지 안내한다. 미션 시간 안에서 게임과 활동지 시간을 나누어 쓴다.'),
+ Sd('복습 생각 - 도움 - 결정',Flow()+Bn('지난 시간에 배운 순서를 손으로 해 봐요'),'손동작을 함께 한다. 발문: 먼저 생각하는 사람은 누구였나요? 마지막에 정하는 사람은 누구였나요? 5분.'),
+ Sd('미션 3. 내가 맡을 일은?: 상황',Big('poster','우리 반 소풍 안내 포스터를 만들어요','소풍 장소와 날짜는 가상이에요',Bn('단계마다 내가 할지, AI 친구 도움을 받을지 골라요')),'학습 목표 [06]: 단계마다 내가 맡을 일을 정한다. 12분 시작.'),
+ Sd('미션 3. 단계 카드',Rw([C('h','1단계 생각하기','날짜, 장소, 준비물 중 무엇을 알릴까요?','think'),C('a','2단계 아이디어','포스터에 어떤 그림이 좋을까요?','art'),C('h','3단계 확인하기','글자와 날짜가 맞는지 볼까요?','eye')])+Bn('각 단계에서 하나만 고르고 이유를 말해요'),'색은 단계의 성격 예시이며 정답이 아니다. 학생이 정한 대로 인정한다. 이유를 묻는 발문: 왜 그렇게 정했나요?'),
+ Sd('미션 3. 물어볼 두 가지',Rw([C('h','1 내가 직접 해야 쉽게 배우는 일인가요?','그렇다면 내가 직접 해요','pencil'),C('a','2 결과가 맞는지 누가 확인하나요?','확인하는 사람은 언제나 나예요','eye')])+Bn('AI 친구를 써도 마지막 확인과 결정은 사람이 해요'),'두 질문은 [06] 해설의 판단 기준이다. 질문 카드를 활동 중 계속 보여 준다. 학생이 말로 답하거나 카드를 가리키게 한다.'),
+ Sd('미션 3. 학습 게임 시간',Big('tablet','태블릿PC로 학습 게임을 해요','마을 셋째 장소에서 미션 3을 해요 · 4분',Rw([C('g','1 가로로 들어요','태블릿PC를 가로로 돌려요','tablet','xs'),C('g','2 장소로 가요','AI 로봇 친구와 함께 가요','map','xs'),C('g','3 단계를 골라요','내가 할지 도움 받을지 골라요','think','xs')])),'게임 시간: 단계마다 내가 할지 AI 친구 도움을 받을지 고른다. 마을의 장소 순서는 게임의 실제 순서에 맞게 바꿔 말한다. 4분.','tight'),
+ Sd('미션 3. 활동지 시간',Big('paper','활동지에 까닭을 말하거나 써요','내 수준의 활동지 미션 3쪽 · 3분',Rw([C('g','그림형','이유 2개 중 고르기','card','xs'),C('g','문장형','이유 3개 중 고르기','speech','xs'),C('g','쓰기형','이유 쓰기','pencil','xs')])),'활동지 시간: 게임을 마친 학생부터 활동지 미션 3쪽을 한다. 그림형은 이유 2개 중 고르기, 문장형은 이유 3개 중 고르기, 쓰기형은 이유 쓰기. 정답은 하나가 아니다. 3분.','tight'),
+ Sd('미션 3. 이렇게 정할 수 있어요',Rw([C('h','모두 내가 직접','AI 친구 없이도 좋은 선택이에요','pencil'),C('a','아이디어만 도움','그림 아이디어는 AI 친구와 함께','art'),C('h','확인은 항상 내가','결과는 내가 눈으로 확인해요','eye')])+Bn('정답은 하나가 아니에요. 이유가 있으면 좋아요'),'예시를 보여 주되 모든 학생에게 같은 답을 요구하지 않는다. 이유를 고르거나(그림형 2개, 문장형 3개) 쓴다(쓰기형). 미션 3 끝.'),
+ Sd('미션 4. 도움 받을까, 내가 정할까?: 방법',Rw([C('a','○ 도움 받아요','AI 친구에게 도움 받아요','o'),C('h','△ 내가 정해요','내가 정하거나 사람 마음이 필요해요','tri')])+Bn('장면 카드를 읽고 ○ 또는 △ 를 골라요'),'학습 목표 [12]: 도움 받을 일과 내가 정하거나 사람 마음이 필요한 일을 구분한다. 13분 시작. 약, 응급 상황 같은 장면은 쓰지 않는다.'),
+ Sd('미션 4. 장면 카드 6장',Rw([C('g','내일 날씨 알아보기','','weather','xs'),C('g','모르는 낱말 뜻 찾기','','dict','xs'),C('g','모둠 발표 아이디어 얻기','','idea','xs')])+Rw([C('g','속상한 친구 마음 달래기','','comfort','xs'),C('g','친구와 다툰 뒤 화해하기','','peace','xs'),C('g','주말에 하고 싶은 일 정하기','','cal','xs')])+Bn('○ 일까요, △ 일까요?'),'먼저 6장을 한눈에 보여 준다. 그림형은 4장(날씨, 낱말, 마음 달래기, 화해)만 사용한다. 친구 이야기는 가상 인물로 한다.','tight'),
+ Sd('미션 4. 학습 게임 시간',Big('tablet','태블릿PC로 학습 게임을 해요','마을 넷째 장소에서 미션 4을 해요 · 5분',Rw([C('g','1 가로로 들어요','태블릿PC를 가로로 돌려요','tablet','xs'),C('g','2 장소로 가요','AI 로봇 친구와 함께 가요','map','xs'),C('g','3 카드를 골라요','○ 또는 △ 를 눌러요','o','xs')])),'게임 시간: 장면 카드를 ○ 또는 △ 로 고른다. 마을의 장소 순서는 게임의 실제 순서에 맞게 바꿔 말한다. 5분.','tight'),
+ Sd('미션 4. 활동지 시간',Big('paper','활동지에 까닭을 말하거나 써요','내 수준의 활동지 미션 4쪽 · 3분',Rw([C('g','그림형','○ △ 붙이기','card','xs'),C('g','문장형','까닭 문장 고르기','speech','xs'),C('g','쓰기형','까닭 한 문장 쓰기','pencil','xs')])),'활동지 시간: 게임을 마친 학생부터 활동지 미션 4쪽을 한다. 그림형은 ○ △ 붙이기, 문장형은 까닭 문장 고르기, 쓰기형은 까닭 한 문장 쓰기. 3분.','tight'),
+ Q('미션 4. 같이 확인 · 첫째 장면','weather','내일 날씨 알아보기','도움 받을까요? 내가 정할까요?',M4O,M4T,'게임과 활동지를 마친 뒤 전체가 함께 확인한다. 학생이 고른 것을 묻고 까닭을 듣는다. 정답 ○. 날씨는 AI 친구에게 물어요. 받은 답은 내가 확인해요.'),
+ Q('미션 4. 같이 확인 · 둘째 장면','comfort','속상한 친구 마음 달래기','도움 받을까요? 내가 정할까요?',M4O,M4T,'게임과 활동지를 마친 뒤 전체가 함께 확인한다. 학생이 고른 것을 묻고 까닭을 듣는다. 정답 △. 마음 달래기는 곁에서 사람이 해요. 가상의 친구 이야기로만 한다.'),
+ Q('미션 4. 같이 확인 · 셋째 장면','dict','모르는 낱말 뜻 찾기','도움 받을까요? 내가 정할까요?',M4O,M4T,'게임과 활동지를 마친 뒤 전체가 함께 확인한다. 학생이 고른 것을 묻고 까닭을 듣는다. 정답 ○. 뜻을 찾아 줘요. 맞는지는 내가 확인해요.'),
+ Q('미션 4. 같이 확인 · 넷째 장면','peace','친구와 다툰 뒤 화해하기','도움 받을까요? 내가 정할까요?',M4O,M4T,'게임과 활동지를 마친 뒤 전체가 함께 확인한다. 학생이 고른 것을 묻고 까닭을 듣는다. 정답 △. 화해는 사람끼리 말해요. 실제 학생의 다툼 경험을 묻지 않는다.'),
+ Q('미션 4. 같이 확인 · 다섯째 장면','idea','모둠 발표 아이디어 얻기','도움 받을까요? 내가 정할까요?',M4O,M4T,'게임과 활동지를 마친 뒤 전체가 함께 확인한다. 학생이 고른 것을 묻고 까닭을 듣는다. 정답 ○. 아이디어를 듣고 내가 골라요. 문장형과 쓰기형 학생 중심으로 사용한다.'),
+ Q('미션 4. 같이 확인 · 여섯째 장면','cal','주말에 하고 싶은 일 정하기','도움 받을까요? 내가 정할까요?',M4O,M4T,'게임과 활동지를 마친 뒤 전체가 함께 확인한다. 학생이 고른 것을 묻고 까닭을 듣는다. 정답 △. 주말에 할 일은 내가 정해요. 문장형과 쓰기형 학생 중심으로 사용한다.'),
+ Sd('미션 4. 정답 ○',Rw([C('a','날씨','AI 친구에게 물어요','weather'),C('a','낱말 뜻','찾아 줘요. 맞는지는 내가 확인해요','dict'),C('a','발표 아이디어','듣고 내가 골라요','idea')])+Bn('○ AI 친구에게 도움 받아요'),'까닭을 말하게 한다. AI 친구에게 도움을 받아도 마지막 확인은 내가 한다.'),
+ Sd('미션 4. 정답 △',Rw([C('h','마음 달래기','곁에서 사람이 해요','comfort'),C('h','화해','사람끼리 말해요','peace'),C('h','주말에 할 일','내가 정해요','cal')])+Bn('△ 내가 정하거나 사람 마음이 필요해요'),'감정, 관계, 내가 하고 싶은 일의 결정은 AI 혼자 정할 수 없다는 점을 짚는다. 실제 학생의 힘든 경험을 꺼내도록 요구하지 않는다.'),
+ Sd('마음이 힘든 일은 누구에게?',Rw([C('h','친구','속상한 마음을 같이 나눠요','friend'),C('h','선생님','학교 일을 의논해요','teacher'),C('h','가족','집에서 있었던 일을 이야기해요','family')])+Bn('마음이 힘든 일은 사람에게 말해요'),'가상 장면(친구와 다툰 뒤)에서 누구에게 말할지 고르게 한다. 정답은 하나가 아니다. 미션 4 끝.'),
+ Sd('나의 하루 약속 카드',Rw([C('g','칸 1','AI 친구가 잘하는 일을 말해요','sticker','xs'),C('g','칸 2','생각-도움-결정 순서를 알아요','sticker','xs'),C('g','칸 3','내가 직접 할 일을 정해요','sticker','xs'),C('g','칸 4','마음이 힘든 일은 사람에게 말해요','sticker','xs')])+Bn('미션을 끝낸 칸에 스티커를 붙여요'),'공통 활동지를 사용한다. 스티커, 그림 고르기, 한 문장 쓰기 중 학생에게 맞는 방법으로 채운다. 게임의 약속 카드와 같은 내용이다.','tight'),
+ Sd('자기 점검',Rw([C('g','내가 직접 할 일을 하나 말할 수 있어요','','pencil','xs'),C('g','AI 친구에게 도움 받을 일을 하나 말할 수 있어요','','robot','xs'),C('g','마음이 힘든 일은 사람에게 말해요','','friend','xs')])+Rw([C('a','잘 했어요','','smile','xs'),C('h','조금 더 해 봐요','','meh','xs'),C('g','도움이 필요해요','','hand','xs')])+Bn('세 칸에 각각 하나를 골라요'),'세 칸에 각각 하나를 고르게 한다. 점수가 아니라 현재 상태를 확인하는 활동이다. 도움이 필요한 학생은 같은 장면으로 다시 연습한다.','tight'),
+ Sd('마무리',Big('star','오늘 잘했어요!','생각하고, 도움 받고, 마지막에는 내가 결정해요',Bn('AI 친구와 사람이 함께 일해요')),'칭찬하고 마무리한다. 약속 카드에 스티커가 모였는지 같이 본다. 10분.','dk')
+];
+(function(){var K2=[['학습 게임 시간','tablet','bg'],['활동지 시간','paper','bw'],['같이 확인','check','bc']];
+SL.forEach(function(s){K2.forEach(function(k){if(s.t.indexOf(k[0])>-1){var lab=k[0]==='학습 게임 시간'?'학습 게임':k[0]==='활동지 시간'?'활동지':'함께 확인';s.h=s.h.replace(/^(<div class="sl[^>]*>)/,'$1<span class="bdg '+k[2]+'">'+svg(k[1])+lab+'</span>')}})})})();
+var cur=0,stage=$('#stage'),pv=$('#pv');
+var pj=$('#pjump');pj.innerHTML=SL.map(function(s,i){return '<option value="'+i+'">'+(i+1)+'. '+esc(s.t)+'</option>'}).join('');pj.addEventListener('change',function(){showSlide(+pj.value)});
+function showSlide(i){cur=(i+SL.length)%SL.length;stage.innerHTML=SL[cur].h;$('#pnote').innerHTML='<b>교사 안내</b> '+esc(SL[cur].n||'');pj.value=String(cur);$('#pcnt').textContent=(cur+1)+' / '+SL.length}
+function present(on){pv.classList.toggle('present',on);$('#ppres').textContent=on?'발표 종료 (Esc)':'발표 모드 시작';if(on){try{var p=pv.requestFullscreen&&pv.requestFullscreen();if(p&&p.catch)p.catch(function(){})}catch(e){}}else{try{if(document.fullscreenElement){var q=document.exitFullscreen();if(q&&q.catch)q.catch(function(){})}}catch(e){}}}
+$('#pprev').addEventListener('click',function(){showSlide(cur-1)});$('#pnext').addEventListener('click',function(){showSlide(cur+1)});
+$('#ppres').addEventListener('click',function(){present(!pv.classList.contains('present'))});
+stage.addEventListener('click',function(ev){if(!pv.classList.contains('present'))return;var r=stage.getBoundingClientRect();showSlide(ev.clientX-r.left<r.width/3?cur-1:cur+1)});
+document.addEventListener('keydown',function(e){var on=pv.classList.contains('present');if(e.key==='Escape'&&on){present(false);return}if(!on&&!pv.contains(document.activeElement))return;if(e.key==='ArrowRight'||(on&&e.key===' ')){e.preventDefault();showSlide(cur+1)}else if(e.key==='ArrowLeft'){e.preventDefault();showSlide(cur-1)}});
+document.addEventListener('fullscreenchange',function(){if(!document.fullscreenElement&&pv.classList.contains('present'))present(false)});
+showSlide(0);
+
+/* student activity */
+var KEY='ws-ai-sp-v1';
+var ST={level:'sent',m1:{},m2:{order:[],check:'',decision:''},m3:{steps:{},reason:'',text:''},m4:{marks:{},who:'',life:''},m1text:'',self:''};
+function load(){try{var r=localStorage.getItem(KEY);if(r){var o=JSON.parse(r);for(var k in o)ST[k]=o[k]}}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(e){}}
+load();
+var SC1=[
+ {t:'길 찾기',i:'🗺️',k:'o',e:'AI 친구는 지도를 보고 길을 잘 알려 줘요.'},
+ {t:'번역하기',i:'🌐',k:'o',e:'다른 나라 말로 바꾸는 일을 AI 친구가 도와줘요.'},
+ {t:'노래 추천하기',i:'🎵',k:'o',e:'좋아할 만한 노래를 골라 주는 일을 잘해요.'},
+ {t:'급식 맛 느끼기',i:'🍚',k:'t',e:'맛은 사람이 입으로 느껴요. AI 친구는 맛을 느낄 수 없어요.'},
+ {t:'속상한 친구 마음 알아채기',i:'😢',k:'t',e:'친구의 표정과 마음은 사람이 더 잘 알아채요.'},
+ {t:'우리 반 약속 정하기',i:'🤝',k:'t',e:'우리 반 약속은 우리가 이야기해서 정해요.'}];
+var SC4=[
+ {t:'내일 날씨 알아보기',i:'☀️',k:'o',e:'AI 친구에게 물어서 알아볼 수 있어요.'},
+ {t:'모르는 낱말 뜻 찾기',i:'📖',k:'o',e:'낱말 뜻은 AI 친구가 찾아 줄 수 있어요. 맞는지는 내가 확인해요.'},
+ {t:'모둠 발표 아이디어 얻기',i:'💡',k:'o',e:'AI 친구의 아이디어를 듣고 내가 골라요.'},
+ {t:'속상한 친구 마음 달래기',i:'💬',k:'t',e:'마음을 달래는 일은 사람이 곁에서 해요.'},
+ {t:'친구와 다툰 뒤 화해하기',i:'🧑‍🤝‍🧑',k:'t',e:'다툰 친구와는 사람끼리 말하며 풀어요.'},
+ {t:'주말에 하고 싶은 일 정하기',i:'🏞️',k:'t',e:'내가 하고 싶은 일은 내가 정해요.'}];
+var IDX4=[0,1,3,4];
+var STEPS=[{id:'h1',w:'h',t:'가고 싶은 곳을 정해요',s:'사람이 생각 시작',i:'🧠'},{id:'a',w:'a',t:'AI 친구가 길을 알려 줘요',s:'AI 친구 도움',i:'🤖'},{id:'h2',w:'h',t:'맞는지 확인하고 내가 결정해요',s:'사람이 확인하고 결정',i:'✅'}];
+var SHUF=['a','h2','h1'];
+var P3=['무엇을 알릴지 생각하기','그림 아이디어 얻기','완성한 포스터 확인하기'];
+var R3=['내가 직접 해야 배워요','아이디어만 도움 받고 싶어요','확인은 항상 내가 해요'];
+var WHO=['친구','선생님','가족'];
+function ids(arr,idx){return idx?idx.map(function(i){return [i,arr[i]]}):arr.map(function(x,i){return [i,x]})}
+function vis1(){return ST.level==='pic'?ids(SC1,IDX4):ids(SC1)}
+function vis4(){return ST.level==='pic'?ids(SC4,IDX4):ids(SC4)}
+function d1(){return vis1().every(function(p){return ST.m1[p[0]]})}
+function ok2(){return ST.m2.order.join()==='h1,a,h2'}
+function d2(){return ok2()&&!!ST.m2.check}
+function d3(){var s=ST.m3.steps;var all=s[0]&&s[1]&&s[2];var rs=ST.level==='write'?(ST.m3.text||'').trim().length>0:!!ST.m3.reason;return !!(all&&rs)}
+function d4(){return vis4().every(function(p){return ST.m4.marks[p[0]]})&&!!ST.m4.who}
+function mark(group,sc,labels,key,map){
+ return vis(sc).map(function(p){var i=p[0],c=p[1],v=map[i];
+  return '<div class="sc2"><div class="tt"><span class="ic">'+c.i+'</span><span>'+esc(c.t)+'</span></div><div class="mk" role="group" aria-label="'+esc(c.t)+'"><button data-act="'+key+'" data-i="'+i+'" data-v="o" aria-pressed="'+(v==='o')+'">○ '+labels[0]+'</button><button data-act="'+key+'" data-i="'+i+'" data-v="t" aria-pressed="'+(v==='t')+'">△ '+labels[1]+'</button></div>'+(v?'<p class="fb">'+(v===c.k?'맞아요. ':'한 번 더 생각해 봐요. ')+esc(c.e)+'</p>':'')+'</div>'});
+}
+function vis(sc){return sc===SC1?vis1():vis4()}
+function render(){
+ var L=ST.level,h='';
+ $$('#lvbar .lv').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.l===L))});
+ var cls=L==='pic'?' pic':'';
+ /* m1 */
+ h+='<div class="card ms'+cls+'"><span class="done">'+(d1()?'완료':'')+'</span><h3>미션 1. AI 친구의 솜씨</h3><p class="sub"><b>배우는 것</b> AI 친구가 잘하는 일과 어려운 일. 카드를 보고 ○ 또는 △ 를 골라요. ○ 는 AI 친구가 잘해요, △ 는 AI 친구는 어려워요.</p><button class="btn" data-act="say" data-s="미션 1. AI 친구가 잘하는 일에는 동그라미, 어려운 일에는 세모를 골라요.">읽어 주기</button><div class="sg" style="margin-top:12px">'+mark('m1',SC1,['AI 친구가 잘해요','AI 친구는 어려워요'],'m1',ST.m1).join('')+'</div>'+(L==='write'?'<textarea class="ta" data-act="txt" data-f="m1text" placeholder="한 가지를 골라 왜 그렇게 놓았는지 써 봐요" aria-label="미션 1. 이유">'+esc(ST.m1text||'')+'</textarea>':'')+'</div>';
+ /* m2 */
+ var o=ST.m2.order;
+ h+='<div class="card ms'+cls+'"><span class="done">'+(d2()?'완료':'')+'</span><h3>미션 2. 순서를 지켜라</h3><p class="sub"><b>배우는 것</b> 사람이 먼저 생각하고, AI 친구가 돕고, 사람이 확인해요. 주말에 가고 싶은 곳까지 길 알아보기. 카드를 눌러 1, 2, 3 순서대로 놓아요. 놓은 카드를 누르면 빼요.</p><button class="btn" data-act="say" data-s="미션 2. 먼저 생각하는 사람은 누구일까요? 카드를 순서대로 놓아요.">읽어 주기</button><div class="slots" style="margin-top:12px">'+[0,1,2].map(function(n){var s=STEPS.filter(function(x){return x.id===o[n]})[0];return '<div class="slot">'+(s?'<button class="btn '+(s.w==='h'?'':'')+'" data-act="unplace" data-i="'+n+'" style="flex:1;text-align:left"><span class="no">'+(n+1)+'</span> '+s.i+' '+esc(s.t)+'</button>':'<span class="no">'+(n+1)+'</span><span style="color:var(--mute)">여기에 놓아요</span>')+'</div>'}).join('')+'</div><div class="mk">'+SHUF.map(function(id){var s=STEPS.filter(function(x){return x.id===id})[0];if(o.indexOf(id)>-1)return '';return '<button data-act="place" data-id="'+id+'" data-v="'+s.w+'" aria-pressed="false" style="text-align:left">'+s.i+' '+esc(s.t)+'<br><small>'+s.s+'</small></button>'}).join('')+'</div>';
+ if(o.length===3){h+='<p class="fb">'+(ok2()?'맞아요. 사람이 먼저 생각하고, AI 친구가 돕고, 사람이 확인하고 정해요.':'순서가 달라요. 먼저 생각하는 사람은 누구일까요? 카드를 눌러 빼고 다시 놓아 봐요.')+'</p>'}
+ if(ok2()){h+='<div class="aibox"><b>AI 친구의 답</b><ul><li>버스 12번을 타요</li><li>학교 앞 정류장에서 내려요</li><li>도서관은 정류장 건너편이에요</li></ul></div><div class="mine"><b>내가 아는 것</b> 도서관은 정류장 옆에 있어요</div><div class="opt">'+[['diff','다른 부분이 있어요'],['ok','그대로 써도 돼요'],['ask','선생님께 물어봐요']].map(function(x){return '<button data-act="chk" data-v="'+x[0]+'" aria-pressed="'+(ST.m2.check===x[0])+'">'+x[1]+'</button>'}).join('')+'</div>';
+  var m={diff:'맞아요. AI 친구도 틀릴 수 있어요. 마지막에 확인하고 정하는 사람은 나예요.',ok:'한 번 더 볼까요? 내가 아는 것과 다른 부분이 있어요.',ask:'좋아요. 모르면 사람에게 물어봐도 돼요. 그래도 한 번 더 비교해 봐요.'};
+  if(ST.m2.check)h+='<p class="fb">'+m[ST.m2.check]+'</p>';
+  if(L==='write')h+='<textarea class="ta" data-act="m2dec" placeholder="내가 마지막에 어떻게 결정할지 써 봐요" aria-label="미션 2. 내 결정">'+esc(ST.m2.decision||'')+'</textarea>'}
+ h+='</div>';
+ /* m3 */
+ h+='<div class="card ms'+cls+'"><span class="done">'+(d3()?'완료':'')+'</span><h3>미션 3. 내가 맡을 일은?</h3><p class="sub"><b>배우는 것</b> 단계마다 내가 맡을 일 정하기. 우리 반 소풍 안내 포스터 만들기. 단계마다 내가 직접 할지, AI 친구 도움을 받을지 골라요. 모두 내가 직접 해도 좋아요.</p><button class="btn" data-act="say" data-s="미션 3. 소풍 포스터를 만들어요. 단계마다 내가 직접 할지, AI 친구 도움을 받을지 골라요.">읽어 주기</button><div class="sg" style="margin-top:12px">'+P3.map(function(t,i){var v=ST.m3.steps[i];return '<div class="sc2"><div class="tt"><span class="ic">'+(i+1)+'</span><span>'+esc(t)+'</span></div><div class="mk"><button data-act="m3s" data-i="'+i+'" data-v="h" aria-pressed="'+(v==='h')+'">내가 직접</button><button data-act="m3s" data-i="'+i+'" data-v="a" aria-pressed="'+(v==='a')+'">AI 친구 도움</button></div></div>'}).join('')+'</div>';
+ h+='<p class="sub" style="margin-top:14px"><b>물어볼 두 가지</b> 내가 직접 해야 쉽게 배우는 일인가요? 결과가 맞는지 누가 확인하나요?</p>';
+ if(L==='write'){h+='<textarea class="ta" data-act="m3txt" placeholder="그렇게 고른 이유를 한 문장으로 써 봐요" aria-label="미션 3. 이유">'+esc(ST.m3.text||'')+'</textarea>'}
+ else{var rs=L==='pic'?[0,2]:[0,1,2];h+='<div class="opt">'+rs.map(function(i){return '<button data-act="m3r" data-v="'+i+'" aria-pressed="'+(ST.m3.reason===String(i))+'">'+R3[i]+'</button>'}).join('')+'</div>'}
+ h+='</div>';
+ /* m4 */
+ h+='<div class="card ms'+cls+'"><span class="done">'+(d4()?'완료':'')+'</span><h3>미션 4. 도움 받을까, 내가 정할까?</h3><p class="sub"><b>배우는 것</b> 도움 받을 일과 내가 정할 일 나누기. ○ 는 AI 친구에게 도움 받아요, △ 는 내가 정하거나 사람 마음이 필요해요.</p><button class="btn" data-act="say" data-s="미션 4. 동그라미는 AI 친구에게 도움 받을 일, 세모는 내가 정하거나 사람 마음이 필요한 일이에요.">읽어 주기</button><div class="sg" style="margin-top:12px">'+mark('m4',SC4,['AI 도움 받아요','내가 정해요'],'m4',ST.m4.marks).join('')+'</div><p class="sub" style="margin-top:14px"><b>마음이 힘든 일은 누구에게 말할까요?</b></p><div class="mk">'+WHO.map(function(w){return '<button data-act="who" data-v="'+w+'" aria-pressed="'+(ST.m4.who===w)+'" style="flex:1">'+w+'</button>'}).join('')+'</div>'+(ST.m4.who?'<p class="fb">마음이 힘든 일은 사람에게 말해요.</p>':'')+(L==='write'?'<textarea class="ta" data-act="m4life" placeholder="내 생활에서 AI 친구에게 도움 받고 싶은 일 한 가지를 써 봐요" aria-label="미션 4. 내 생활">'+esc(ST.m4.life||'')+'</textarea>':'')+'</div>';
+ /* card */
+ var dn=[d1(),d2(),d3(),d4()],lb=['AI 친구가 잘하는 일을 하나 말해요','생각-도움-결정 순서를 알아요','내가 직접 할 일을 하나 정해요','마음이 힘든 일은 사람에게 말해요'];
+ h+='<div class="card ms"><h3>나의 하루 약속 카드</h3><p class="sub">미션을 끝내면 칸에 별이 붙어요.</p><div class="pcard">'+lb.map(function(t,i){return '<div class="pk'+(dn[i]?' on':'')+'"><div class="st">'+(dn[i]?'★':'☆')+'</div><b>칸 '+(i+1)+'</b><small>'+t+'</small></div>'}).join('')+'</div><p class="sub" style="margin-top:14px"><b>오늘 공부를 끝내고 내 마음 점검</b></p><div class="mk">'+[['g','잘 했어요'],['m','조금 더 해 봐요'],['n','도움이 필요해요']].map(function(x){return '<button data-act="self" data-v="'+x[0]+'" aria-pressed="'+(ST.self===x[0])+'" style="flex:1">'+x[1]+'</button>'}).join('')+'</div></div>';
+ h+='<div class="acts"><button class="btn pri" data-act="ex">교사용 예시 보기</button><button class="btn" data-act="copy">내 기록 복사</button><button class="btn" data-act="clear">이 기록 지우기</button></div><div id="exbox"></div><div id="recbox"></div>';
+ $('#stu').innerHTML=h;
+}
+function record(){
+ var L={pic:'그림형',sent:'문장형',write:'쓰기형'}[ST.level],t='[읽걷쓰AI 2차시 활동 기록] 수준: '+L+'\n';
+ t+='미션1: '+vis1().map(function(p){return SC1[p[0]].t+'='+({o:'○',t:'△'}[ST.m1[p[0]]]||'-')}).join(', ')+(ST.m1text?'\n이유: '+ST.m1text:'')+'\n';
+ t+='미션2: 순서 '+(ST.m2.order.join('>')||'-')+', 확인 '+({diff:'다른 부분이 있어요',ok:'그대로 써도 돼요',ask:'선생님께 물어봐요'}[ST.m2.check]||'-')+(ST.m2.decision?', 내 결정: '+ST.m2.decision:'')+'\n';
+ t+='미션3: '+P3.map(function(p,i){return p+'='+({h:'내가 직접',a:'AI 도움'}[ST.m3.steps[i]]||'-')}).join(', ')+', 이유: '+(ST.level==='write'?(ST.m3.text||'-'):(R3[ST.m3.reason]||'-'))+'\n';
+ t+='미션4: '+vis4().map(function(p){return SC4[p[0]].t+'='+({o:'○',t:'△'}[ST.m4.marks[p[0]]]||'-')}).join(', ')+', 도움 청할 사람: '+(ST.m4.who||'-')+(ST.m4.life?', 내 생활: '+ST.m4.life:'')+'\n';
+ t+='마음 점검: '+({g:'잘 했어요',m:'조금 더 해 봐요',n:'도움이 필요해요'}[ST.self]||'-');return t}
+document.addEventListener('click',function(ev){
+ var b=ev.target.closest('[data-act],.lv');if(!b||!$('#s-act').contains(b))return;
+ if(b.tagName==='TEXTAREA')return;
+ if(b.classList.contains('lv')){ST.level=b.dataset.l;save();render();return}
+ var a=b.dataset.act,v=b.dataset.v,i=b.dataset.i;
+ if(a==='m1')ST.m1[i]=v;else if(a==='m4')ST.m4.marks[i]=v;
+ else if(a==='place'){if(ST.m2.order.length<3)ST.m2.order.push(b.dataset.id)}
+ else if(a==='unplace'){ST.m2.order.splice(+i,1);if(ST.m2.order.length<3)ST.m2.check=''}
+ else if(a==='chk')ST.m2.check=v;else if(a==='m3s')ST.m3.steps[i]=v;else if(a==='m3r')ST.m3.reason=v;else if(a==='who')ST.m4.who=v;else if(a==='self')ST.self=v;
+ else if(a==='say'){try{window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(b.dataset.s);u.lang='ko-KR';u.rate=0.85;window.speechSynthesis.speak(u)}catch(e){}return}
+ else if(a==='ex'){var bx=$('#exbox');bx.innerHTML=bx.innerHTML?'':'<div class="ex"><b>교사용 예시</b><ul><li>미션 1: 길 찾기, 번역, 노래 추천은 ○. 급식 맛 느끼기, 속상한 친구 마음 알아채기, 우리 반 약속 정하기는 △</li><li>미션 2: 사람(정하기) → AI(길 알려 주기) → 사람(확인하고 결정). 틀린 부분은 도서관 위치</li><li>미션 3: 정답이 하나로 정해지지 않음. 이유가 타당하면 인정. 모두 내가 직접도 타당</li><li>미션 4: 날씨, 낱말 뜻, 발표 아이디어는 ○. 친구 마음 달래기, 화해, 주말에 할 일은 △. 마음이 힘든 일은 사람에게</li></ul></div>';return}
+ else if(a==='copy'){var t=record(),bx2=$('#recbox');var done=function(){bx2.innerHTML='<p class="fb">복사했어요.</p>'};var manual=function(){bx2.innerHTML='<p class="fb">자동 복사가 안 돼요. 아래 글을 선택해서 복사해 주세요.</p><textarea id="rec" readonly>'+esc(t)+'</textarea>';var r=$('#rec');if(r){r.focus();r.select()}};try{navigator.clipboard.writeText(t).then(done,manual)}catch(e){manual()}return}
+ else if(a==='clear'){ST={level:ST.level,m1:{},m2:{order:[],check:'',decision:''},m3:{steps:{},reason:'',text:''},m4:{marks:{},who:'',life:''},m1text:'',self:''}}
+ save();render()});
+document.addEventListener('input',function(ev){var t=ev.target;if(t.tagName!=='TEXTAREA'||!$('#s-act').contains(t))return;var a=t.dataset.act;if(a==='txt')ST[t.dataset.f]=t.value;else if(a==='m2dec')ST.m2.decision=t.value;else if(a==='m3txt'){ST.m3.text=t.value}else if(a==='m4life')ST.m4.life=t.value;save()});
+document.addEventListener('change',function(ev){var t=ev.target;if(t.tagName==='TEXTAREA'&&(t.dataset.act==='m3txt'||t.dataset.act==='m4life'))render()});
+render();
+
+/* worksheets */
+var WS=$('#sheet'),sh='common';
+function hd(t){return '<h3>'+t+'</h3><p>이름 <span class="ln"></span> 날짜 <span class="ln" style="min-width:140px"></span></p>'}
+function sheet(k){
+ if(k==='common')return hd('공통 활동지: 나의 하루 약속 카드')+'<p class="kb">손동작으로 기억해요: 생각 - 도움 - 결정</p><h4>칸 1. AI 친구가 잘하는 일</h4><p>AI 친구가 잘하는 일을 하나 말해 봐요. [스티커 붙이는 곳]</p><p>내가 말한 일 <span class="ln"></span></p><h4>칸 2. 생각 - 도움 - 결정 순서</h4><p>누가 먼저 생각하나요? □ 사람 □ AI 친구</p><p>마지막에 확인하고 정하는 사람은? □ 사람 □ AI 친구 [스티커 붙이는 곳]</p><h4>칸 3. 내가 직접 할 일</h4><p>□ 할 일을 생각하기 □ 결과를 확인하기 □ 내가 정하기 □ 다른 일 <span class="ln" style="min-width:120px"></span> [스티커 붙이는 곳]</p><h4>칸 4. 마음이 힘든 일은 사람에게 말해요</h4><p>누구에게 이야기할까요? □ 친구 □ 선생님 □ 가족 [스티커 붙이는 곳]</p><h4>내 마음 점검</h4><p>□ 잘 했어요 □ 조금 더 해 봐요 □ 도움이 필요해요 (점수는 없어요)</p>';
+ var pic=k==='pic',wr=k==='write',nm={pic:'하 수준 그림형',sent:'중 수준 문장형',write:'상 수준 쓰기형'}[k];
+ var s1=pic?[0,1,3,4]:[0,1,2,3,4,5],s4=pic?[0,1,3,4]:[0,1,2,3,4,5];
+ var ic=function(c){return pic?'[그림: '+c.t+']':c.t};
+ var h=hd(nm+' 활동지')+'<p class="kb">○ 는 AI 친구가 잘해요 또는 도움 받아요. △ 는 AI 친구는 어려워요 또는 내가 정해요.</p>';
+ var ms=function(n,t,learn,steps,body,sum){return '<h4>미션 '+n+'. '+t+'</h4><div class="lg"><b>배우는 것</b> '+learn+'</div><p><b>하는 방법</b></p><ol>'+steps.map(function(s){return '<li>'+s+'</li>'}).join('')+'</ol>'+body+'<div class="sm"><b>알게 된 것</b> '+sum+'</div>'};
+ var rd=pic?'그림을 보고 선생님과 함께 읽어요.':'카드를 읽어요. 어려우면 선생님께 읽어 달라고 해요.';
+ var why=pic?'왜 그런지 말해 봐요.':(wr?'왜 그런지 이유를 써 봐요.':'왜 그런지 이유를 하나 골라요.');
+ var b1='<ul>'+s1.map(function(i){return '<li>'+ic(SC1[i])+' &nbsp; ○ &nbsp; △</li>'}).join('')+'</ul>';
+ if(wr)b1+='<p>골랐던 카드 <span class="ln"></span><br>이유 <span class="ln" style="min-width:420px"></span></p>';
+ else if(k==='sent')b1+='<p>이유: □ 사람은 입으로 맛을 볼 수 있어요 □ 사람은 마음을 느낄 수 있어요 □ 다른 이유</p>';
+ h+=ms(1,'AI 친구의 솜씨','AI 친구가 잘하는 일과 어려운 일은 무엇인지 알아요. (성취기준 [05])',[rd,'AI 친구가 잘하는 일이면 ○, 어려운 일이면 △ 를 해요.',why],b1,wr?'AI 친구는 <span class="ln" style="min-width:140px"></span> 은(는) 잘하고, <span class="ln" style="min-width:140px"></span> 은(는) 어려워요.':'맞는 말에 ✓ 해요. □ AI 친구는 길 찾기를 잘해요 □ AI 친구는 사람의 마음을 알아채기 어려워요');
+ var b2='<p>상황: 주말에 가고 싶은 곳까지 길 알아보기</p>';
+ if(wr)b2+='<p>1 <span class="ln"></span> (사람)<br>2 <span class="ln"></span> (AI 친구)<br>3 <span class="ln"></span> (사람)</p>';
+ else b2+='<p>순서대로 1, 2, 3을 써요.<br>___ '+(pic?'[그림: AI 친구가 길을 알려 줘요]':'AI 친구가 길을 알려 줘요 (AI 도움)')+'<br>___ '+(pic?'[그림: 사람이 가고 싶은 곳을 정해요]':'내가 가고 싶은 곳을 정해요 (사람)')+'<br>___ '+(pic?'[그림: 사람이 확인하고 결정해요]':'맞는지 확인하고 내가 결정해요 (사람)')+'</p>';
+ b2+='<p class="kb">AI 친구의 답: 버스 12번을 타요 / 학교 앞 정류장에서 내려요 / 도서관은 정류장 건너편이에요<br>내가 아는 것: 도서관은 정류장 옆에 있어요</p><p>□ 다른 부분이 있어요 □ 그대로 써도 돼요 □ 선생님께 물어봐요'+(wr?'<br>틀린 부분에 밑줄을 긋고, 내 결정을 써요 <span class="ln" style="min-width:320px"></span>':'')+'</p>';
+ h+=ms(2,'순서를 지켜라','일은 사람이 먼저 생각하고, AI 친구가 돕고, 사람이 확인해서 정해요. (성취기준 [06])',[rd,'카드를 순서대로 1, 2, 3 놓아요.','AI 친구의 답을 내가 아는 것과 비교해요.','어떻게 할지 하나 골라요.'],b2,wr?'AI 친구도 틀릴 수 있어요. 마지막에 확인하고 정하는 사람은 <span class="ln" style="min-width:120px"></span> 이에요.':'맞는 말에 ✓ 해요. □ 먼저 생각하는 사람은 나예요 □ 마지막에 정하는 사람도 나예요');
+ var b3='<p>상황: 우리 반 소풍 안내 포스터 만들기</p><ul>'+P3.map(function(t,i){return '<li>'+(i+1)+'단계 '+(pic?'[그림: '+t+']':t)+' &nbsp; □ 내가 직접 &nbsp; □ AI 친구 도움'+(wr?'<br>이유 <span class="ln" style="min-width:380px"></span>':'')+'</li>'}).join('')+'</ul>';
+ if(!wr)b3+='<p>고른 이유 '+(pic?'□ [그림: 내가 직접 해야 배워요] □ [그림: 확인은 항상 내가 해요]':'□ 내가 직접 해야 배워요 □ 아이디어만 도움 받고 싶어요 □ 확인은 항상 내가 해요')+'</p>';
+ else b3+='<p>내가 직접 해야 쉽게 배우는 일은? <span class="ln" style="min-width:300px"></span><br>결과가 맞는지 누가 확인하나요? <span class="ln" style="min-width:300px"></span></p>';
+ h+=ms(3,'내가 맡을 일은?','일의 단계마다 내가 직접 할 일과 AI 친구에게 도움 받을 일을 정해요. 모두 내가 직접 해도 좋아요. (성취기준 [06])',[rd,'단계마다 내가 직접 할지, AI 친구 도움을 받을지 하나에 ✓ 해요.',wr?'그렇게 정한 이유를 써요.':'그렇게 정한 이유를 골라요.'],b3,'맞는 말에 ✓ 해요. □ 내가 직접 해야 배우는 일이 있어요 □ 결과가 맞는지는 내가 확인해요');
+ var b4='<ul>'+s4.map(function(i){return '<li>'+ic(SC4[i])+' &nbsp; ○ &nbsp; △</li>'}).join('')+'</ul><p>마음이 힘든 일은 누구에게 말할까요? □ 친구 □ 선생님 □ 가족'+(wr?'<br>이유 <span class="ln" style="min-width:380px"></span><br>내 생활에서 AI 친구에게 도움 받고 싶은 일 <span class="ln" style="min-width:300px"></span>':'')+'</p>';
+ h+=ms(4,'도움 받을까, 내가 정할까?','AI 친구에게 도움 받을 일과, 내가 정하거나 사람 마음이 필요한 일을 나눠요. (성취기준 [12])',[rd,'AI 친구에게 도움 받을 일이면 ○, 내가 정하거나 사람 마음이 필요한 일이면 △ 를 해요.','마음이 힘든 일은 누구에게 말할지 골라요.'],b4,'맞는 말에 ✓ 해요. □ 날씨와 낱말 뜻은 AI 친구에게 도움 받아요 □ 친구의 마음은 사람에게 말해요');
+ return h}
+function showSheet(k){sh=k;WS.innerHTML=sheet(k);$$('#wsbar button').forEach(function(b){b.className='btn'+(b.dataset.s===k?' pri':'')})}
+$('#wsbar').addEventListener('click',function(e){var b=e.target.closest('button[data-s]');if(b)showSheet(b.dataset.s)});
+showSheet('common');
+})();
+</script>
+<script>
+(function(){
+var re=/(\([^()]{1,16}\)|\[[^\]]{1,12}\][가-힣]{0,3}|미션 ?\d(?:[~·,] ?\d)*[가-힣]{0,2}|\d+차시 ?(?:전반|후반)?(?:~\d+차시 ?(?:전반|후반)?)?|\d+~\d+[가-힣]*)/g;
+var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,null),list=[],n;
+while((n=w.nextNode())){var p=n.parentNode;if(!p||/^(SCRIPT|STYLE|TEXTAREA|OPTION|BUTTON|TITLE)$/.test(p.nodeName)||p.closest('#stage,#pv,nav'))continue;if(re.test(n.nodeValue))list.push(n);re.lastIndex=0}
+list.forEach(function(n){var s=n.nodeValue,f=document.createDocumentFragment(),i=0,m;re.lastIndex=0;
+while((m=re.exec(s))){if(m.index>i)f.appendChild(document.createTextNode(s.slice(i,m.index)));var e=document.createElement('span');e.className='nw';e.textContent=m[0];f.appendChild(e);i=m.index+m[0].length}
+if(i<s.length)f.appendChild(document.createTextNode(s.slice(i)));n.parentNode.replaceChild(f,n)});
+})();
+</script>
+<script>
+(function(){
+var msg=document.getElementById('dlmsg'),btns=[document.getElementById('dlp'),document.getElementById('dlf')];
+function say(s){if(msg)msg.textContent=s}
+say('슬라이드가 그림으로 들어 있어 PowerPoint에서 글자를 고칠 수는 없습니다. 교사 안내는 각 장의 노트에 들어 있습니다.');
+var D=null;
+try{if(window.claude&&claude.use)claude.use('downloads').then(function(d){D=d},function(){})}catch(e){}
+function plain(bl,name){var u=URL.createObjectURL(bl),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000)}
+btns.forEach(function(b){if(!b)return;b.addEventListener('click',function(){
+ say('파일을 준비하는 중입니다...');
+ fetch(b.dataset.u).then(function(r){if(!r.ok)throw new Error('fetch');return r.blob()}).then(function(bl){if(D)return D.save({filename:b.dataset.f,data:bl});plain(bl,b.dataset.f)}).then(function(){say('저장했습니다.')},function(e){say(e&&e.code==='declined'?'저장을 취소했습니다.':'내려받지 못했습니다. 다시 눌러 주세요.')});
+})});
+})();
+</script>
+</body>
+</html>
