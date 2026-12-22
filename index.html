@@ -29,15 +29,17 @@ td,th{overflow-wrap:break-word;hyphens:manual}
 <body>
 
 <style>
-header.top{background:var(--dark);color:#fff;padding:28px 16px 32px}
+header.top{background:var(--dark);color:#fff;padding:24px 0 26px}
 .wrap{max-width:1040px;margin:0 auto;padding:0 16px}
-header .wrap{padding:0}
-.crumb{font-size:14px;color:#CFE0E4;margin:0 0 10px}
-header h1{font-size:clamp(28px,5vw,44px);line-height:1.25;color:#fff}
-.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.tag{font-size:14px;padding:3px 12px;border-radius:99px;background:rgba(255,255,255,.14);color:#fff}
-.tag b{color:var(--amber);font-weight:700;margin-right:6px}
-.notice{margin-top:16px;font-size:14px;color:#CFE0E4;border-left:3px solid var(--amber);padding-left:12px}
+.crumb{font-size:14px;color:#CFE0E4;margin:0 0 6px}
+header h1{font-family:var(--f-b);font-weight:700;font-size:clamp(24px,4vw,34px);line-height:1.35;letter-spacing:-.01em;color:#fff}
+.sub{font-size:16px;line-height:1.6;color:#CFE0E4;margin:6px 0 0}
+.sub span{display:inline-block}
+.sub span+span::before{content:"|";margin:0 8px}
+@media (max-width:600px){.sub span{display:block}.sub span+span::before{content:none}}
+footer.foot{margin-top:32px;border-top:1px solid var(--line);padding:18px 0 28px;font-size:14px;color:var(--mute)}
+footer.foot p{margin:0}
+@media print{footer.foot{display:none}}
 nav.tabs{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line)}
 nav.tabs .wrap{display:flex;gap:4px;overflow-x:auto;padding:8px 16px}
 nav.tabs button{flex:none;font:500 15px var(--f-b);padding:8px 14px;border:0;border-radius:10px;background:transparent;color:var(--mute);cursor:pointer;min-height:44px}
@@ -64,12 +66,7 @@ details.std ul{margin:10px 0 0;padding-left:20px}
  <div class="wrap">
   <p class="crumb">특수학교 중·고등부 · 2차시 · 차시당 40~45분 · 인간과 AI의 관계 &gt; 권리와 책임</p>
   <h1>AI 친구가 잘하는 일, 내가 맡을 일 정하기</h1>
-  <div class="tags">
-   <span class="tag"><b>주제</b>학교·가정 일상생활 하루 미션</span>
-   <span class="tag"><b>연계 축</b>사람 → AI → 사람</span>
-   <span class="tag"><b>성취기준</b>[6읽걷쓰AI-05] [06] [12]</span>
-  </div>
-  <p class="notice">이 페이지의 장소, AI 답, 장면 카드는 수업을 위해 만든 가상 자료입니다. 초등 5~6학년 성취기준의 학습 내용과 수행 행동을 지키고, 표현 방식과 소재를 특수학교 중·고등부 학생에게 맞게 바꿨습니다.</p>
+  <p class="sub"><span>주제 학교·가정 일상생활 하루 미션</span><span>연계 축 사람 → AI → 사람</span></p>
  </div>
 </header>
 
@@ -319,6 +316,7 @@ details.std ul{margin:10px 0 0;padding-left:20px}
  <p class="lead" style="margin-top:12px">쓰기 대신 말하기나 가리키기로 답한 경우도 같은 기준으로 기록합니다.</p>
 </div></section>
 </main>
+<footer class="foot"><div class="wrap"><p>이 페이지의 장소, AI 답, 장면 카드는 수업을 위해 만든 가상 자료입니다. 초등 5~6학년 성취기준의 학습 내용과 수행 행동을 지키고, 표현 방식과 소재를 특수학교 중·고등부 학생에게 맞게 바꿨습니다.</p></div></footer>
 
 <script>
 (function(){
