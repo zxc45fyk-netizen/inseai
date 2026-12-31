@@ -179,7 +179,7 @@ details.std ul{margin:10px 0 0;padding-left:20px}
 <section class="sec panel" id="s-ppt"><div class="wrap">
  <h2>수업 PPT</h2>
  <p class="lead">수업 순서대로 59장입니다. 장면마다 그림을 넣었고, 카드는 한 장씩 크게 보여 줍니다. 슬라이드 아래에 교사 안내(발문, 시간, 유의점)가 있습니다. 화살표 키나 화면을 눌러 넘기고, 발표 모드에서 Esc로 나옵니다.</p>
- <div class="dlbox"><button type="button" class="gl" id="dlp" data-u="ws-ai-ppt.pptx" data-f="읽걷쓰AI_수업_PPT.pptx">PPT 내려받기 (.pptx)</button> <button type="button" class="gl gl2" id="dlf" data-u="ws-ai-ppt.pdf" data-f="읽걷쓰AI_수업_PPT.pdf">PDF 내려받기</button></div>
+ <div class="dlbox"><button type="button" class="gl" id="dlp" data-u="ws-ai-ppt.pptx" data-f="읽걷쓰AI_수업_PPT.pptx">PPT 내려받기 (.pptx)</button> <button type="button" class="gl gl2" id="dlpres">발표 모드 시작</button></div>
  <p class="dlnote" id="dlmsg" role="status"></p>
  <style>.dlbox{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 4px}.gl{border:0;cursor:pointer}.gl2{background:transparent!important;color:var(--teal)!important;border:2px solid var(--teal)!important}[data-theme="dark"] .gl2{color:var(--amber)!important;border-color:var(--amber)!important}.dlnote{font-size:14px;color:var(--mute);margin:4px 0 14px}</style>
  <style>
@@ -613,7 +613,8 @@ if(i<s.length)f.appendChild(document.createTextNode(s.slice(i)));n.parentNode.re
 </script>
 <script>
 (function(){
-var msg=document.getElementById('dlmsg'),btns=[document.getElementById('dlp'),document.getElementById('dlf')];
+var dp=document.getElementById('dlpres');if(dp)dp.addEventListener('click',function(){var r=document.getElementById('ppres');if(r)r.click()});
+var msg=document.getElementById('dlmsg'),btns=[document.getElementById('dlp')];
 function say(s){if(msg)msg.textContent=s}
 say('슬라이드가 그림으로 들어 있어 PowerPoint에서 글자를 고칠 수는 없습니다. 교사 안내는 각 장의 노트에 들어 있습니다.');
 var D=null;
